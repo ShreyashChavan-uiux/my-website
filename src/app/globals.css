@@ -75,11 +75,6 @@ h3 {
   line-height: 1.3;
 }
 
-h4 {
-  font-size: 1rem;
-  font-weight: 600;
-}
-
 @media (max-width: 640px) {
   h1 {
     font-size: 2.25rem;
@@ -88,10 +83,6 @@ h4 {
   h2 {
     font-size: 1.5rem;
   }
-}
-
-p {
-  margin-bottom: 1em;
 }
 
 a {
@@ -110,36 +101,21 @@ a:hover {
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.transition {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
 /* Container max-widths */
-.container {
-  max-width: 48rem;
-}
-
-@media (min-width: 640px) {
+@layer utilities {
   .container {
-    padding-left: 2rem;
-    padding-right: 2rem;
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: 1rem;
+    padding-left: 1rem;
   }
-}
 
-/* Subtle gradients for depth */
-.bg-gradient {
-  background: linear-gradient(135deg, transparent 0%, rgba(0, 0, 0, 0.02) 50%, transparent 51%);
-}
-
-/* Utility classes for spacing */
-.space-y-4 > *:not(:first-child) {
-  margin-top: 1rem;
-}
-
-.space-y-6 > *:not(:first-child) {
-  margin-top: 1.5rem;
-}
-
-.space-x-4 > *:not(:last-child) {
-  margin-right: 1rem;
+  @media (min-width: 640px) {
+    .container {
+      max-width: 48rem;
+      padding-right: 2rem;
+      padding-left: 2rem;
+    }
+  }
 }
