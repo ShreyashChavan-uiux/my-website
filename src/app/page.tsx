@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SidebarNav } from "@/components/navbar";
+import { Footer } from "@/components/footer";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -153,19 +154,8 @@ export default function HomePage() {
             </div>
           ))}
         </div>
-
-        {/* Footer */}
-        <footer className="mt-20 flex flex-col md:flex-row justify-between items-center gap-4 border-t border-border/40 pt-6 text-xs font-medium text-muted-foreground/80 tracking-wider uppercase">
-          <div></div>
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-            <Link href="#" className="underline decoration-muted-foreground/30 hover:decoration-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors">LinkedIn</Link>
-            <Link href="#" className="underline decoration-muted-foreground/30 hover:decoration-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors">Email</Link>
-            <Link href="#" className="underline decoration-muted-foreground/30 hover:decoration-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors">X</Link>
-            <Link href="#" className="underline decoration-muted-foreground/30 hover:decoration-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors">Instagram</Link>
-            <Link href="#" className="underline decoration-muted-foreground/30 hover:decoration-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors">Devpost</Link>
-          </div>
-        </footer>
       </main>
     </div>
+    <Footer />
   );
 }
