@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SidebarNav } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function NotesPage() {
@@ -39,12 +40,11 @@ export default function NotesPage() {
             </CardContent>
           </Card>
 
-          <Link
-            href="/"
-            className="inline-block mt-6 px-6 py-3 rounded-md border border-accent text-accent font-medium hover:bg-accent hover:text-background transition-colors duration-200"
-          >
-            ← Back to Home
-          </Link>
+          <Button variant="outline" size="default">
+            <Link href="/" className="block">
+              ← Back to Home
+            </Link>
+          </Button>
         </section>
       </main>
       <Footer />

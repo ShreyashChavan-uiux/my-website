@@ -110,12 +110,11 @@ export default function HomePage() {
           </div>
 
           {/* View Work CTA */}
-          <Link
-            href="/case-studies"
-            className="inline-block px-6 py-3 rounded-md border border-accent text-accent font-medium hover:bg-accent hover:text-background transition-colors duration-200"
-          >
-            View My Work →
-          </Link>
+          <Button variant="outline" size="lg">
+            <Link href="/case-studies" className="block">
+              View My Work →
+            </Link>
+          </Button>
         </header>
 
         {/* Project Grid - Staggered Layout */}
