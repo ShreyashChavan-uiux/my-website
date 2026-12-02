@@ -110,7 +110,7 @@ export default function HomePage() {
           </div>
 
           {/* View Work CTA */}
-          <Button variant="outline" size="lg">
+          <Button variant="default" size="lg">
             <Link href="/case-studies" className="block">
               View My Work →
             </Link>
