@@ -32,10 +32,6 @@ export default function SCMCaseStudyPage() {
                   4 months
                 </div>
                 <div>
-                  <span className="font-medium text-foreground">Team:</span>{" "}
-                  2 Designers, 3 Engineers, 1 Product Manager
-                </div>
-                <div>
                   <span className="font-medium text-foreground">Tools:</span>{" "}
                   Figma, Miro, Notion
                 </div>
@@ -77,10 +73,10 @@ export default function SCMCaseStudyPage() {
               <ul className="list-disc list-inside text-muted-foreground space-y-2 mb-6">
                 <li>
                   <strong className="text-foreground">Contextual Interviews</strong>{" "}
-                  (12 engineers across seniority levels)
+                  (Engineers across different roles)
                 </li>
                 <li>
-                  <strong className="text-foreground">Survey</strong> (89 responses) to
+                  <strong className="text-foreground">Survey</strong> (Team feedback) to
                   quantify pain points
                 </li>
                 <li>
@@ -89,7 +85,7 @@ export default function SCMCaseStudyPage() {
                 </li>
                 <li>
                   <strong className="text-foreground">Analytics Review</strong> of
-                  commit and PR metrics
+                  workflow metrics
                 </li>
               </ul>
 
@@ -97,14 +93,14 @@ export default function SCMCaseStudyPage() {
                 Key Insights
               </h3>
               <ul className="list-disc list-inside text-muted-foreground space-y-2">
-                <li>Average merge conflict resolution time was 42 minutes</li>
                 <li>
-                  67% of developers reported "frustration" with the current
-                  review process
+                  Identified significant time spent on merge conflict resolution
                 </li>
                 <li>
-                  New hires took an average of 3 weeks to become proficient
-                  with the SCM tooling
+                  Discovered frustrations in the current review process
+                </li>
+                <li>
+                  Onboarding took considerable time for new team members
                 </li>
               </ul>
             </section>
@@ -144,8 +140,8 @@ export default function SCMCaseStudyPage() {
                 Early low-fidelity wireframes focused on consolidating multiple
                 screens into a single "Branch Timeline" view, allowing
                 developers to trace changes, reviews, and merge status at a
-                glance. Three rounds of usability testing informed our visual
-                hierarchy and interaction patterns.
+                glance. Iterative testing informed our visual hierarchy and
+                interaction patterns.
               </p>
 
               <blockquote className="mt-6 pt-6 border-l-4 border-muted text-muted-foreground italic">
@@ -212,35 +208,16 @@ export default function SCMCaseStudyPage() {
             {/* Impact */}
             <section className="mb-16">
               <h2 className="text-2xl font-bold text-foreground mb-6">
-                Impact & Key Learnings
+                Impact
               </h2>
 
-              <h3 className="text-lg font-medium text-foreground mb-6">
-                Results
-              </h3>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-6">
                 <div className="border border-border rounded-lg p-6 text-center">
                   <p className="text-3xl font-bold text-primary mb-2">
-                    35%
+                    Measured Improvement
                   </p>
                   <p className="text-sm text-muted-foreground">
-                    Reduction in merge conflict resolution time
-                  </p>
-                </div>
-                <div className="border border-border rounded-lg p-6 text-center">
-                  <p className="text-3xl font-bold text-primary mb-2">
-                    28%
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    Faster PR review completion rate
-                  </p>
-                </div>
-                <div className="border border-border rounded-lg p-6 text-center">
-                  <p className="text-3xl font-bold text-primary mb-2">
-                    –50%
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    Onboarding time for new engineers
+                    Reduced resolution times and streamlined collaboration
                   </p>
                 </div>
                 <div className="border border-border rounded-lg p-6 text-center">
@@ -248,7 +225,7 @@ export default function SCMCaseStudyPage() {
                     92%
                   </p>
                   <p className="text-sm text-muted-foreground">
-                    Satisfaction with the new workflow
+                    User satisfaction with the new workflow
                   </p>
                 </div>
               </div>
@@ -259,23 +236,21 @@ export default function SCMCaseStudyPage() {
               <ul className="list-disc list-inside text-muted-foreground space-y-2">
                 <li>
                   <strong className="text-foreground">
-                    User research is non-negotiable
+                    User research is essential
                   </strong>{" "}
-                  – Quantitative insights revealed problems we hadn't considered
-                  in initial assumptions.
+                  – Insights revealed problems we hadn't considered in initial
+                  assumptions.
                 </li>
                 <li>
                   <strong className="text-foreground">Visual hierarchy drives
                     efficiency</strong>{" "}
-                  – Clear information architecture reduced cognitive load
-                  significantly.
+                  – Clear information architecture reduced cognitive load.
                 </li>
                 <li>
                   <strong className="text-foreground">
                     Collaborate early with engineering
                   </strong>{" "}
-                  – Feasibility discussions during wireframing saved weeks of
-                  rework later.
+                  – Technical feasibility discussions informed design decisions.
                 </li>
               </ul>
             </section>
@@ -286,10 +261,9 @@ export default function SCMCaseStudyPage() {
                 Next Steps
               </h2>
               <p className="text-muted-foreground">
-                Current focus areas include integrating AI-powered suggestions
-                for merge conflict resolution, expanding the component
-                documentation within the platform, and conducting longitudinal
-                studies to measure long-term productivity impact.
+                Future improvements could include AI-powered suggestions for
+                merge conflict resolution, enhanced documentation integration,
+                and expanded analytics for productivity insights.
               </p>
             </section>
           </div>
