@@ -19,7 +19,7 @@ export function SidebarNav() {
     <aside className="w-full md:w-48 md:fixed md:top-0 md:left-0 md:h-screen flex flex-col justify-between p-6 md:p-10 border-b md:border-b-0 md:border-r border-border bg-background z-30">
       <div className="space-y-12">
         <div>
-          <Link href="/" className="text-sm font-semibold tracking-tight text-foreground hover:opacity-80 transition-opacity">
+          <Link href="/" className="text-sm font-semibold tracking-tight text-foreground hover:opacity-80 transition-opacity focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded py-1">
             Shreyash Chavan
           </Link>
         </div>
@@ -32,7 +32,7 @@ export function SidebarNav() {
                 key={item.name}
                 href={item.href}
                 className={cn(
-                  "text-sm font-medium transition-colors relative inline-block py-1",
+                  "text-sm font-medium transition-colors relative inline-block py-1 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded",
                   isActive
                     ? "text-accent font-semibold"
                     : "text-muted-foreground hover:text-foreground"

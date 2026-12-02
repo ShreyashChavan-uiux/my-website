@@ -41,11 +41,9 @@ export default function FunPage() {
             </CardContent>
           </Card>
 
-          <Button variant="outline" size="default">
-            <Link href="/" className="block">
-              ← Back to Home
-            </Link>
-          </Button>
+          <Link href="/" className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium text-foreground hover:bg-muted hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 transition-colors">
+            ← Back to Home
+          </Link>
         </section>
       </main>
       <Footer />

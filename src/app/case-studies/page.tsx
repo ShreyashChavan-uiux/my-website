@@ -29,7 +29,7 @@ export default function CaseStudiesPage() {
               <Link
                 key={study.slug}
                 href={`/case-studies/${study.slug}`}
-                className="block border border-border bg-card rounded-lg p-6 hover:shadow-lg transition-shadow duration-200"
+                className="block border border-border bg-card rounded-lg p-6 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
               >
                 <CardHeader className="p-0 mb-3">
                   <h2 className="text-2xl font-bold text-foreground font-serif">

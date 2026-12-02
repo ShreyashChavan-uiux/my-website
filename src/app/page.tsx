@@ -87,7 +87,7 @@ export default function HomePage() {
         {/* Hero Section - Storytelling Layout */}
         <header className="pt-12 md:pt-16 pb-8 max-w-2xl">
           <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] font-serif text-foreground tracking-tight mb-8">
-            Shreyash is a product designer who <span className="text-accent">builds for fun.</span>
+            Shreyash is a product designer who <span className="text-accent font-semibold">builds for fun.</span>
           </h1>
 
           {/* Currently / Previously Section */}
@@ -110,7 +110,7 @@ export default function HomePage() {
           </div>
 
           {/* View Work CTA */}
-          <Button variant="default" size="lg">
+          <Button variant="outline" size="lg">
             <Link href="/case-studies" className="block">
               View My Work →
             </Link>
@@ -127,7 +127,7 @@ export default function HomePage() {
                 idx % 2 !== 0 ? "md:mt-16" : "" // Staggered effect
               )}
             >
-              <Link href={project.href} className="block">
+              <Link href={project.href} className="block focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-lg">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-muted mb-4">
                   <img
                     src={project.image}
@@ -136,7 +136,7 @@ export default function HomePage() {
                   />
                   {/* Accent dots like in design system */}
                   {idx % 3 === 0 && (
-                    <div className="absolute -right-4 top-1/2 w-2 h-2 bg-accent rounded-sm hidden lg:block opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <div className="absolute -right-4 top-1/2 w-2.5 h-2.5 bg-accent rounded-sm hidden lg:block opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
                   )}
                 </div>
                 <div className="flex items-baseline space-x-1 text-xs">
@@ -150,17 +150,17 @@ export default function HomePage() {
         </div>
 
         {/* Footer */}
-        <footer className="mt-20 flex flex-col md:flex-row justify-between items-center gap-4 border-t border-border/40 pt-6 text-xs font-medium text-muted-foreground/60 tracking-wider uppercase">
+        <footer className="mt-20 flex flex-col md:flex-row justify-between items-center gap-4 border-t border-border/40 pt-6 text-xs font-medium text-muted-foreground/80 tracking-wider uppercase">
           <div className="flex items-center space-x-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+            <span className="w-2.5 h-2.5 rounded-full bg-accent" aria-hidden="true" />
             <span>12 Online</span>
           </div>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-            <Link href="#" className="hover:text-accent transition-colors">LinkedIn</Link>
-            <Link href="#" className="hover:text-accent transition-colors">Email</Link>
-            <Link href="#" className="hover:text-accent transition-colors">X</Link>
-            <Link href="#" className="hover:text-accent transition-colors">Instagram</Link>
-            <Link href="#" className="hover:text-accent transition-colors">Devpost</Link>
+            <Link href="#" className="hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors">LinkedIn</Link>
+            <Link href="#" className="hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors">Email</Link>
+            <Link href="#" className="hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors">X</Link>
+            <Link href="#" className="hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors">Instagram</Link>
+            <Link href="#" className="hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors">Devpost</Link>
           </div>
         </footer>
       </main>

@@ -67,7 +67,7 @@ export default function AboutPage() {
                 </p>
                 <Link
                   href="mailto:hello@example.com"
-                  className="text-accent hover:underline text-lg font-medium"
+                  className="text-foreground hover:text-accent hover:underline text-lg font-medium focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors"
                 >
                   hello@example.com
                 </Link>

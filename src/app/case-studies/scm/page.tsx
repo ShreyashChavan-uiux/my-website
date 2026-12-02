@@ -16,7 +16,7 @@ export default function SCMCaseStudyPage() {
           <div className="mb-8">
             <Link
               href="/case-studies"
-              className="text-sm text-accent hover:underline mb-3 inline-block font-medium"
+              className="text-sm text-muted-foreground hover:text-foreground hover:underline mb-3 inline-block font-medium focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors"
             >
               ← All Work
             </Link>
