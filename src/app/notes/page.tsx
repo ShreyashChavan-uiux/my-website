@@ -7,13 +7,13 @@ export default function NotesPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <SidebarNav />
-      <main className="flex-1 md:ml-48 pb-20 px-6 md:px-12 lg:px-20 max-w-3xl mx-auto">
-        <section className="py-24">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-12 font-serif">
+      <main className="flex-1 md:ml-48 pb-12 px-4 md:px-8 lg:px-12 max-w-3xl mx-auto">
+        <section className="py-16">
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-8 font-serif">
             Notes
           </h1>
 
-          <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
+          <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
             This section is coming soon. Here's where I'll share design insights, process notes, and learnings from projects!
           </p>
 
@@ -22,7 +22,7 @@ export default function NotesPage() {
               <CardTitle className="font-serif">Upcoming Content</CardTitle>
             </CardHeader>
             <CardContent>
-              <ul className="space-y-3 text-muted-foreground">
+              <ul className="space-y-2 text-muted-foreground">
                 <li className="flex items-center">
                   <span className="w-2 h-2 rounded-full bg-accent mr-3" />
                   <span>Design process breakdowns</span>
@@ -41,7 +41,7 @@ export default function NotesPage() {
 
           <Link
             href="/"
-            className="inline-block mt-8 px-6 py-3 rounded-md border border-accent text-accent font-medium hover:bg-accent hover:text-background transition-colors duration-200"
+            className="inline-block mt-6 px-6 py-3 rounded-md border border-accent text-accent font-medium hover:bg-accent hover:text-background transition-colors duration-200"
           >
             ← Back to Home
           </Link>

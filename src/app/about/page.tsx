@@ -2,19 +2,18 @@ import Link from "next/link";
 import { SidebarNav } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 
 export default function AboutPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <SidebarNav />
-      <main className="flex-1 md:ml-48 pb-20 px-6 md:px-12 lg:px-20 max-w-3xl mx-auto">
-        <section className="py-24">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-12 font-serif">
+      <main className="flex-1 md:ml-48 pb-12 px-4 md:px-8 lg:px-12 max-w-3xl mx-auto">
+        <section className="py-16">
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-8 font-serif">
             About
           </h1>
 
-          <div className="space-y-8">
+          <div className="space-y-6">
             <p className="text-lg text-muted-foreground leading-relaxed">
               I'm a UX Designer passionate about creating intuitive and
               meaningful digital experiences. My work focuses on deep user
@@ -40,7 +39,7 @@ export default function AboutPage() {
                 <CardTitle className="font-serif">Experience</CardTitle>
               </CardHeader>
               <CardContent>
-                <ul className="space-y-3 text-muted-foreground">
+                <ul className="space-y-2 text-muted-foreground">
                   <li>
                     <strong className="text-foreground">Product Designer</strong>{" "}
                     – Various Companies (2020-Present)
@@ -62,7 +61,7 @@ export default function AboutPage() {
                 <CardTitle className="font-serif">Contact</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground leading-relaxed mb-4">
+                <p className="text-muted-foreground leading-relaxed mb-3">
                   I'm always open to discussing new opportunities and interesting
                   challenges. Feel free to reach out!
                 </p>

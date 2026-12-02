@@ -83,16 +83,16 @@ export default function HomePage() {
     <div className="flex flex-col md:flex-row min-h-screen bg-background">
       <SidebarNav />
 
-      <main className="flex-1 md:ml-48 pb-20 px-6 md:px-12 lg:px-20 max-w-3xl mx-auto">
+      <main className="flex-1 md:ml-48 pb-12 px-4 md:px-8 lg:px-12 max-w-3xl mx-auto">
         {/* Hero Section - Storytelling Layout */}
-        <header className="pt-24 md:pt-40 pb-24 max-w-3xl">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] font-serif text-foreground tracking-tight mb-12">
+        <header className="pt-12 md:pt-16 pb-8 max-w-3xl">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] font-serif text-foreground tracking-tight mb-8">
             Shreyash is a product designer who <span className="text-accent">builds for fun.</span>
           </h1>
 
           {/* Currently / Previously Section */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 mb-16">
-            <div className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 mb-8">
+            <div className="space-y-3">
               <h2 className="text-xs uppercase tracking-[0.2em] font-bold text-muted-foreground/60">Currently</h2>
               <p className="text-[15px] leading-relaxed text-foreground/80 font-medium">
                 Designing @ <Link href="https://ramp.com" className="underline underline-offset-4 decoration-muted-foreground/30 hover:decoration-accent transition-colors">Ramp</Link>
@@ -100,7 +100,7 @@ export default function HomePage() {
                 in Mumbai, India
               </p>
             </div>
-            <div className="space-y-4">
+            <div className="space-y-3">
               <h2 className="text-xs uppercase tracking-[0.2em] font-bold text-muted-foreground/60">Previously</h2>
               <p className="text-[15px] leading-relaxed text-foreground/80 font-medium">
                 Design engineered @ <Link href="#" className="underline underline-offset-4 decoration-muted-foreground/30 hover:decoration-accent transition-colors">Notion</Link>, engineered @ Bloomberg,
@@ -119,7 +119,7 @@ export default function HomePage() {
         </header>
 
         {/* Project Grid - Staggered Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16 md:gap-y-32">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-10 md:gap-y-16">
           {projects.map((project, idx) => (
             <div
               key={idx}
@@ -151,12 +151,12 @@ export default function HomePage() {
         </div>
 
         {/* Footer */}
-        <footer className="mt-48 flex flex-col md:flex-row justify-between items-center gap-6 border-t border-border/40 pt-10 text-xs font-medium text-muted-foreground/60 tracking-wider uppercase">
+        <footer className="mt-20 flex flex-col md:flex-row justify-between items-center gap-4 border-t border-border/40 pt-6 text-xs font-medium text-muted-foreground/60 tracking-wider uppercase">
           <div className="flex items-center space-x-2">
             <span className="w-1.5 h-1.5 rounded-full bg-accent" />
             <span>12 Online</span>
           </div>
-          <div className="flex flex-wrap justify-center gap-x-8 gap-y-2">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             <Link href="#" className="hover:text-accent transition-colors">LinkedIn</Link>
             <Link href="#" className="hover:text-accent transition-colors">Email</Link>
             <Link href="#" className="hover:text-accent transition-colors">X</Link>

@@ -10,22 +10,22 @@ export default function SCMCaseStudyPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <SidebarNav />
-      <main className="flex-1 md:ml-48 pb-20 px-6 md:px-12 lg:px-20 max-w-3xl mx-auto">
-        <section className="py-24">
+      <main className="flex-1 md:ml-48 pb-12 px-4 md:px-8 lg:px-12 max-w-3xl mx-auto">
+        <section className="py-16">
           {/* Header / Overview */}
-          <div className="mb-12">
+          <div className="mb-8">
             <Link
               href="/case-studies"
-              className="text-sm text-accent hover:underline mb-4 inline-block font-medium"
+              className="text-sm text-accent hover:underline mb-3 inline-block font-medium"
             >
               ← All Work
             </Link>
 
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground mb-6 font-serif">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground mb-4 font-serif">
               SCM – Product Design Case Study
             </h1>
 
-            <div className="flex flex-wrap items-center gap-6 text-sm text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
               <div>
                 <span className="font-medium text-foreground">Role:</span>{" "}
                 Product Designer, Interaction Design, Prototyping
@@ -41,14 +41,14 @@ export default function SCMCaseStudyPage() {
             </div>
           </div>
 
-          <Separator className="my-12" />
+          <Separator className="my-6" />
 
           {/* The Problem & Context */}
-          <section className="mb-16">
-            <h2 className="text-2xl font-bold text-foreground mb-6 font-serif">
+          <section className="mb-10">
+            <h2 className="text-2xl font-bold text-foreground mb-4 font-serif">
               The Problem
             </h2>
-            <p className="text-muted-foreground mb-4 leading-relaxed">
+            <p className="text-muted-foreground mb-3 leading-relaxed">
               The SCM (Source Control Management) project faced significant
               workflow inefficiencies. Developers spent excessive time on
               manual merge conflict resolution, code reviews, and tracking
@@ -66,18 +66,18 @@ export default function SCMCaseStudyPage() {
             </p>
           </section>
 
-          <Separator className="my-12" />
+          <Separator className="my-6" />
 
           {/* Understanding the User */}
-          <section className="mb-16">
-            <h2 className="text-2xl font-bold text-foreground mb-6 font-serif">
+          <section className="mb-10">
+            <h2 className="text-2xl font-bold text-foreground mb-4 font-serif">
               Understanding the User
             </h2>
 
-            <h3 className="text-lg font-medium text-foreground mb-4">
+            <h3 className="text-lg font-medium text-foreground mb-3">
               Research Methods
             </h3>
-            <ul className="list-disc list-inside text-muted-foreground space-y-2 mb-6">
+            <ul className="list-disc list-inside text-muted-foreground space-y-1 mb-4">
               <li>
                 <strong className="text-foreground">Contextual Interviews</strong>{" "}
                 (Engineers across different roles)
@@ -96,10 +96,10 @@ export default function SCMCaseStudyPage() {
               </li>
             </ul>
 
-            <h3 className="text-lg font-medium text-foreground mb-4">
+            <h3 className="text-lg font-medium text-foreground mb-3">
               Key Insights
             </h3>
-            <ul className="list-disc list-inside text-muted-foreground space-y-2">
+            <ul className="list-disc list-inside text-muted-foreground space-y-1">
               <li>
                 Identified significant time spent on merge conflict resolution
               </li>
@@ -112,22 +112,22 @@ export default function SCMCaseStudyPage() {
             </ul>
           </section>
 
-          <Separator className="my-12" />
+          <Separator className="my-6" />
 
           {/* Design Process */}
-          <section className="mb-16">
-            <h2 className="text-2xl font-bold text-foreground mb-6 font-serif">
+          <section className="mb-10">
+            <h2 className="text-2xl font-bold text-foreground mb-4 font-serif">
               Design Process
             </h2>
 
-            <h3 className="text-lg font-medium text-foreground mb-4">
+            <h3 className="text-lg font-medium text-foreground mb-3">
               Information Architecture
             </h3>
-            <p className="text-muted-foreground mb-6 leading-relaxed">
+            <p className="text-muted-foreground mb-4 leading-relaxed">
               We restructured the workflow into three core stages:
             </p>
 
-            <ol className="list-decimal list-inside text-muted-foreground space-y-2 mb-6">
+            <ol className="list-decimal list-inside text-muted-foreground space-y-1 mb-4">
               <li>
                 <strong>Create</strong> → Start a branch with clear naming
                 conventions
@@ -142,7 +142,7 @@ export default function SCMCaseStudyPage() {
               </li>
             </ol>
 
-            <h3 className="text-lg font-medium text-foreground mb-4">
+            <h3 className="text-lg font-medium text-foreground mb-3">
               Wireframes & Iteration
             </h3>
             <p className="text-muted-foreground leading-relaxed">
@@ -153,27 +153,27 @@ export default function SCMCaseStudyPage() {
               interaction patterns.
             </p>
 
-            <blockquote className="mt-6 pt-6 border-l-4 border-border text-muted-foreground italic">
+            <blockquote className="mt-4 pt-4 border-l-4 border-border text-muted-foreground italic">
               "The unified timeline view reduced context-switching and made
               the entire workflow feel more connected."
             </blockquote>
           </section>
 
-          <Separator className="my-12" />
+          <Separator className="my-6" />
 
           {/* Final Solution */}
-          <section className="mb-16">
-            <h2 className="text-2xl font-bold text-foreground mb-6 font-serif">
+          <section className="mb-10">
+            <h2 className="text-2xl font-bold text-foreground mb-4 font-serif">
               Final Solution
             </h2>
 
-            <h3 className="text-lg font-medium text-foreground mb-6">
+            <h3 className="text-lg font-medium text-foreground mb-4">
               Key Features
             </h3>
 
-            <div className="space-y-8">
+            <div className="space-y-6">
               <div>
-                <h4 className="text-lg font-medium text-foreground mb-3 font-serif">
+                <h4 className="text-lg font-medium text-foreground mb-2 font-serif">
                   Branch Timeline View
                 </h4>
                 <p className="text-muted-foreground leading-relaxed">
@@ -184,7 +184,7 @@ export default function SCMCaseStudyPage() {
               </div>
 
               <div>
-                <h4 className="text-lg font-medium text-foreground mb-3 font-serif">
+                <h4 className="text-lg font-medium text-foreground mb-2 font-serif">
                   Smart Diff Viewer
                 </h4>
                 <p className="text-muted-foreground leading-relaxed">
@@ -195,7 +195,7 @@ export default function SCMCaseStudyPage() {
               </div>
 
               <div>
-                <h4 className="text-lg font-medium text-foreground mb-3 font-serif">
+                <h4 className="text-lg font-medium text-foreground mb-2 font-serif">
                   Collaborative Review Flow
                 </h4>
                 <p className="text-muted-foreground leading-relaxed">
@@ -206,7 +206,7 @@ export default function SCMCaseStudyPage() {
               </div>
             </div>
 
-            <h3 className="text-lg font-medium text-foreground mt-8 mb-4">
+            <h3 className="text-lg font-medium text-foreground mt-6 mb-3">
               Design System
             </h3>
             <p className="text-muted-foreground leading-relaxed">
@@ -216,41 +216,41 @@ export default function SCMCaseStudyPage() {
             </p>
           </section>
 
-          <Separator className="my-12" />
+          <Separator className="my-6" />
 
           {/* Impact */}
-          <section className="mb-16">
-            <h2 className="text-2xl font-bold text-foreground mb-6 font-serif">
+          <section className="mb-10">
+            <h2 className="text-2xl font-bold text-foreground mb-4 font-serif">
               Impact
             </h2>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-6">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-4">
               <Card>
-                <CardContent className="p-6 text-center">
-                  <p className="text-3xl font-bold text-accent mb-2">
+                <CardContent className="p-4 text-center">
+                  <p className="text-2xl md:text-3xl font-bold text-accent mb-1">
                     Measured Improvement
                   </p>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">
                     Reduced resolution times and streamlined collaboration
                   </p>
                 </CardContent>
               </Card>
               <Card>
-                <CardContent className="p-6 text-center">
-                  <Badge variant="default" className="text-3xl font-bold mb-2">
+                <CardContent className="p-4 text-center">
+                  <Badge variant="default" className="text-2xl md:text-3xl font-bold mb-1">
                     92%
                   </Badge>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">
                     User satisfaction with the new workflow
                   </p>
                 </CardContent>
               </Card>
             </div>
 
-            <h3 className="text-lg font-medium text-foreground mt-8 mb-4">
+            <h3 className="text-lg font-medium text-foreground mt-6 mb-3">
               Key Learnings
             </h3>
-            <ul className="list-disc list-inside text-muted-foreground space-y-2">
+            <ul className="list-disc list-inside text-muted-foreground space-y-1">
               <li>
                 <strong className="text-foreground">
                   User research is essential
@@ -272,14 +272,14 @@ export default function SCMCaseStudyPage() {
             </ul>
           </section>
 
-          <Separator className="my-12" />
+          <Separator className="my-6" />
 
           {/* Next steps / Reflection */}
           <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4 font-serif">
+            <h2 className="text-2xl font-bold text-foreground mb-3 font-serif">
               Next Steps
             </h2>
-            <p className="text-muted-foreground leading-relaxed">
+            <p className="text-muted-foreground leading-relaxed text-sm">
               Future improvements could include AI-powered suggestions for
               merge conflict resolution, enhanced documentation integration,
               and expanded analytics for productivity insights.
