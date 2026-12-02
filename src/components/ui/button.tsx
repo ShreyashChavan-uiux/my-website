@@ -3,21 +3,21 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border text-sm font-medium whitespace-nowrap transition-all duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent disabled:pointer-events-none disabled:opacity-50 disabled:hover:cursor-not-allowed aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border text-sm font-medium whitespace-nowrap transition-all duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground border-transparent hover:bg-primary/90 active:translate-y-0.5 focus-visible:ring-accent/30",
+          "bg-primary text-primary-foreground border-transparent hover:bg-primary/90 active:bg-primary/80 focus-visible:ring-accent/30",
         outline:
-          "border border-border bg-background text-foreground hover:bg-muted hover:text-foreground active:translate-y-0.5 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
+          "border border-border bg-background text-foreground hover:bg-muted hover:text-foreground active:bg-muted/80 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
         secondary:
-          "bg-secondary text-secondary-foreground border-transparent hover:bg-secondary/80 active:translate-y-0.5 focus-visible:ring-2 focus-visible:ring-secondary",
+          "bg-secondary text-secondary-foreground border-transparent hover:bg-secondary/80 active:bg-secondary/90 focus-visible:ring-2 focus-visible:ring-secondary",
         ghost:
-          "border-transparent bg-transparent text-foreground hover:bg-muted hover:text-foreground active:translate-y-0.5 focus-visible:ring-2 focus-visible:ring-accent",
+          "border-transparent bg-transparent text-foreground hover:bg-muted hover:text-foreground active:bg-muted/80 focus-visible:ring-2 focus-visible:ring-accent",
         destructive:
-          "bg-destructive/10 text-destructive border-border hover:bg-destructive/20 active:translate-y-0.5 focus-visible:ring-2 focus-visible:ring-destructive focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30",
-        link: "border-transparent bg-transparent text-accent underline-offset-4 hover:underline active:text-accent/80 focus-visible:ring-2 focus-visible:ring-accent",
+          "bg-destructive/10 text-destructive border-border hover:bg-destructive/20 active:bg-destructive/30 focus-visible:ring-2 focus-visible:ring-destructive focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30",
+        link: "border-transparent bg-transparent text-foreground underline-offset-4 hover:underline hover:text-primary active:text-primary/80 focus-visible:ring-2 focus-visible:ring-accent",
       },
       size: {
         default:
