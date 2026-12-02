@@ -66,10 +66,10 @@ export default function AboutPage() {
                   challenges. Feel free to reach out!
                 </p>
                 <Link
-                  href="mailto:hello@example.com"
-                  className="underline decoration-muted-foreground/30 hover:decoration-accent hover:text-accent text-lg font-medium focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-all duration-150"
+                  href="mailto:hello@shrey.dev"
+                  className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-primary-foreground bg-primary border border-transparent rounded-lg hover:bg-primary/90 active:bg-primary/80 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-md transition-all duration-150"
                 >
-                  hello@example.com
+                  hello@shrey.dev
                 </Link>
               </CardContent>
             </Card>

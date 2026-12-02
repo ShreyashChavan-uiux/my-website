@@ -7,8 +7,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Space Grotesk", "ui-sans-serif", "system-ui", "sans-serif"],
-        serif: ["Georgia", "Times New Roman", "serif"],
+        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ["Crimson Pro", "Georgia", "Times New Roman", "serif"],
         mono: ["JetBrains Mono", "monospace"],
       },
       colors: {

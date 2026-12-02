@@ -16,13 +16,13 @@ export default function SCMCaseStudyPage() {
           <div className="mb-8">
             <Link
               href="/case-studies"
-              className="text-sm text-muted-foreground hover:text-foreground hover:underline mb-3 inline-block font-medium focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-all duration-150"
+              className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2 text-sm font-medium text-foreground hover:bg-muted hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focusVisible:ring-accent focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 transition-all duration-150"
             >
               ← All Work
             </Link>
 
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground mb-4 font-serif">
-              SCM – Product Design Case Study
+              SCM: Product Design Case Study
             </h1>
 
             <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">

@@ -47,6 +47,12 @@
   --sidebar-accent-foreground: #FAFAFA;
   --sidebar-border: #E4E4E7;
   --sidebar-ring: #999999;
+
+  /* Button styling variables for consistent button appearance */
+  --button-background: #09090B;
+  --button-text: #FAFAFA;
+  --button-border: #09090B;
+  --button-hover-bg: #18181B;
 }
 
 @layer base {

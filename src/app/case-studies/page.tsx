@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 
 const caseStudies = [
   {
-    title: "SCM - Product Design Case Study",
+    title: "SCM: Product Design Case Study",
     slug: "scm",
     excerpt:
       "A comprehensive redesign of the SCM (Source Control Management) project workflow. This case study explores user research, information architecture, and high-fidelity prototype development for improved developer experience.",

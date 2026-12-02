@@ -93,7 +93,7 @@ export default function HomePage() {
             <div className="space-y-3">
               <h2 className="text-xs uppercase tracking-[0.2em] font-bold text-muted-foreground/60">Currently</h2>
               <p className="text-[15px] leading-relaxed text-foreground/80 font-medium">
-                Designing @ <Link href="https://ramp.com" className="underline underline-offset-4 decoration-muted-foreground/30 hover:decoration-accent transition-all duration-150">Ramp</Link>
+                Designing @ <Link href="https://ramp.com" className="underline decoration-muted-foreground/30 hover:decoration-accent hover:text-accent transition-all duration-150">Ramp</Link>
                 <br />
                 in Mumbai, India
               </p>
@@ -101,8 +101,8 @@ export default function HomePage() {
             <div className="space-y-3">
               <h2 className="text-xs uppercase tracking-[0.2em] font-bold text-muted-foreground/60">Previously</h2>
               <p className="text-[15px] leading-relaxed text-foreground/80 font-medium">
-                Design engineered @ <Link href="#" className="underline underline-offset-4 decoration-muted-foreground/30 hover:decoration-accent transition-all duration-150">Notion</Link>, engineered @ Bloomberg,
-                designed @ 1Password, <Link href="/about" className="underline underline-offset-4 decoration-muted-foreground/30 hover:decoration-accent transition-all duration-150">and more</Link>.
+                Design engineered @ <Link href="#" className="underline decoration-muted-foreground/30 hover:decoration-accent hover:text-accent transition-all duration-150">Notion</Link>, engineered @ Bloomberg,
+                designed @ 1Password, <Link href="/about" className="underline decoration-muted-foreground/30 hover:decoration-accent hover:text-accent transition-all duration-150">and more</Link>.
               </p>
             </div>
           </div>
@@ -111,7 +111,7 @@ export default function HomePage() {
           <div className="inline-block">
             <Link
               href="/case-studies"
-              className="inline-flex items-center justify-center px-8 py-3 text-sm font-medium text-foreground bg-card border border-border rounded-md hover:bg-muted hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-md transition-all duration-150"
+              className="inline-flex items-center justify-center px-8 py-3 text-sm font-medium text-primary-foreground bg-primary border border-transparent rounded-lg hover:bg-primary/90 active:bg-primary/80 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-md transition-all duration-150"
             >
               View My Work <span className="ml-2">→</span>
             </Link>
