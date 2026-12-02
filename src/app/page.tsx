@@ -156,9 +156,7 @@ export default function HomePage() {
 
         {/* Footer */}
         <footer className="mt-20 flex flex-col md:flex-row justify-between items-center gap-4 border-t border-border/40 pt-6 text-xs font-medium text-muted-foreground/80 tracking-wider uppercase">
-          <div className="flex items-center space-x-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-accent" aria-hidden="true" />
-          </div>
+          <div></div>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             <Link href="#" className="underline decoration-muted-foreground/30 hover:decoration-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors">LinkedIn</Link>
             <Link href="#" className="underline decoration-muted-foreground/30 hover:decoration-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors">Email</Link>
