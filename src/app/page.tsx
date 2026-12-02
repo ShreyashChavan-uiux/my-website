@@ -1,74 +1,161 @@
 import Link from "next/link";
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
+import { SidebarNav } from "@/components/navbar";
+import { cn } from "@/lib/utils";
+
+const projects = [
+  {
+    title: "OpenAI x Hardware",
+    status: "Concept 2025",
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1600&auto=format&fit=crop",
+    href: "/case-studies/scm",
+    side: "left"
+  },
+  {
+    title: "Notion",
+    status: "Shipped 2026",
+    image: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=1600&auto=format&fit=crop",
+    href: "#",
+    side: "right"
+  },
+  {
+    title: "Cognition AI",
+    status: "Contract 2026",
+    image: "https://images.unsplash.com/photo-1614728263952-84ea256f9679?q=80&w=1600&auto=format&fit=crop",
+    href: "#",
+    side: "left"
+  },
+  {
+    title: "Ramp",
+    status: "Shipping 2026",
+    image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1600&auto=format&fit=crop",
+    href: "#",
+    side: "right"
+  },
+  {
+    title: "Figma",
+    status: "Concept 2025",
+    image: "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?q=80&w=1600&auto=format&fit=crop",
+    href: "#",
+    side: "left"
+  },
+  {
+    title: "Amazon Alexa+",
+    status: "Contract 2025",
+    image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=1600&auto=format&fit=crop",
+    href: "#",
+    side: "right"
+  },
+  {
+    title: "Etch",
+    status: "Concept 2025",
+    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1600&auto=format&fit=crop",
+    href: "#",
+    side: "left"
+  },
+  {
+    title: "PokerGPT",
+    status: "Shipped 2023",
+    image: "https://images.unsplash.com/photo-1511193311914-0346f16efe90?q=80&w=1600&auto=format&fit=crop",
+    href: "#",
+    side: "right"
+  },
+  {
+    title: "1Password",
+    status: "Shipped 2025",
+    image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=1600&auto=format&fit=crop",
+    href: "#",
+    side: "left"
+  },
+  {
+    title: "Earth",
+    status: "Shipped 2023",
+    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1600&auto=format&fit=crop",
+    href: "#",
+    side: "right"
+  }
+];
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col min-h-screen">
-      <Navbar />
-      <main className="flex-1">
-        <section className="py-24">
-          <div className="container mx-auto">
-            {/* Hero Section */}
-            <div className="mb-16">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-foreground mb-6">
-                <span className="block">I'm</span>
-                <span className="block">Shrey.</span>
-              </h1>
-              <p className="text-xl text-muted-foreground max-w-md">
-                I design products that solve real problems through thoughtful
-                research and intuitive experiences.
+    <div className="flex flex-col md:flex-row min-h-screen bg-[#fbfbfb] dark:bg-[#0e0e0e]">
+      <SidebarNav />
+
+      <main className="flex-1 md:ml-48 pb-20 px-6 md:px-12 lg:px-20">
+        {/* Hero Section */}
+        <header className="pt-24 md:pt-40 pb-24 max-w-4xl relative">
+          {/* Subtle accent dot like in the screenshot */}
+          <div className="absolute top-24 -right-8 w-2 h-2 bg-[#ff5722] rounded-sm hidden lg:block" />
+
+          <h1 className="text-[2.75rem] md:text-[3.5rem] lg:text-[4.25rem] leading-[1.1] font-serif text-foreground tracking-tight mb-16">
+            Shreyash is a product designer who builds for fun.
+          </h1>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 max-w-3xl">
+            <div className="space-y-4">
+              <h2 className="text-[10px] uppercase tracking-[0.2em] font-bold text-muted-foreground/60">Currently</h2>
+              <p className="text-[15px] leading-relaxed text-foreground/80 font-medium">
+                Designing @ <Link href="https://ramp.com" className="underline underline-offset-4 decoration-muted-foreground/30 hover:decoration-primary transition-colors">Ramp</Link>
+                <br />
+                in Mumbai, India
               </p>
             </div>
-
-            {/* Featured Work */}
-            <div className="mb-16">
-              <h2 className="text-2xl font-bold text-foreground mb-8">
-                Featured Work
-              </h2>
-
-              <div className="space-y-8">
-                <Link
-                  href="/case-studies/scm"
-                  className="group block border border-border rounded-lg p-6 hover:shadow-lg transition-shadow duration-200"
-                >
-                  <div className="flex flex-col md:flex-row md:items-center md:justify-between">
-                    <div className="mb-4 md:mb-0">
-                      <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors mb-2">
-                        SCM - Product Design Case Study
-                      </h3>
-                      <p className="text-muted-foreground max-w-2xl">
-                        A comprehensive redesign of the SCM (Source Control
-                        Management) project workflow. This case study explores
-                        user research, information architecture, and
-                        high-fidelity prototype development for improved
-                        developer experience.
-                      </p>
-                    </div>
-                  </div>
-                </Link>
-              </div>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-              <Link
-                href="/about"
-                className="inline-flex items-center justify-center rounded-md bg-foreground px-5 py-2 text-sm font-medium text-background transition-colors hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
-              >
-                About Me
-              </Link>
-              <Link
-                href="/case-studies"
-                className="inline-flex items-center justify-center rounded-md border border-input bg-background px-5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
-              >
-                View All Work
-              </Link>
+            <div className="space-y-4">
+              <h2 className="text-[10px] uppercase tracking-[0.2em] font-bold text-muted-foreground/60">Previously</h2>
+              <p className="text-[15px] leading-relaxed text-foreground/80 font-medium">
+                Design engineered @ <Link href="#" className="underline underline-offset-4 decoration-muted-foreground/30 hover:decoration-primary transition-colors">Notion</Link>, engineered @ Bloomberg,
+                designed @ 1Password, <Link href="/about" className="underline underline-offset-4 decoration-muted-foreground/30 hover:decoration-primary transition-colors">and more</Link>.
+              </p>
             </div>
           </div>
-        </section>
+        </header>
+
+        {/* Project Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16 md:gap-y-32">
+          {projects.map((project, idx) => (
+            <div
+              key={idx}
+              className={cn(
+                "group relative",
+                idx % 2 !== 0 ? "md:mt-32" : "" // Staggered effect
+              )}
+            >
+              <Link href={project.href} className="block">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-muted mb-4">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="object-cover w-full h-full transition-transform duration-700 ease-in-out group-hover:scale-105"
+                  />
+                  {/* Staggered accent dots like in screenshot */}
+                  {idx % 3 === 0 && (
+                    <div className="absolute -right-4 top-1/2 w-2 h-2 bg-[#ff5722] rounded-sm hidden lg:block opacity-0 group-hover:opacity-100 transition-opacity" />
+                  )}
+                </div>
+                <div className="flex items-baseline space-x-1 text-[13px]">
+                  <span className="font-semibold text-foreground/90">{project.title}</span>
+                  <span className="text-muted-foreground/50">/</span>
+                  <span className="text-muted-foreground/70">{project.status}</span>
+                </div>
+              </Link>
+            </div>
+          ))}
+        </div>
+
+        {/* Footer */}
+        <footer className="mt-48 flex flex-col md:flex-row justify-between items-center gap-6 border-t border-border/40 pt-10 text-[11px] font-medium text-muted-foreground/60 tracking-wider uppercase">
+          <div className="flex items-center space-x-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+            <span>12 Online</span>
+          </div>
+          <div className="flex flex-wrap justify-center gap-x-8 gap-y-2">
+            <Link href="#" className="hover:text-primary transition-colors">LinkedIn</Link>
+            <Link href="#" className="hover:text-primary transition-colors">Email</Link>
+            <Link href="#" className="hover:text-primary transition-colors">X</Link>
+            <Link href="#" className="hover:text-primary transition-colors">Instagram</Link>
+            <Link href="#" className="hover:text-primary transition-colors">Devpost</Link>
+          </div>
+        </footer>
       </main>
-      <Footer />
     </div>
   );
 }

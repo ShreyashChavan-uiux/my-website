@@ -4,46 +4,53 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
-const navigation = [
-  { name: "Work", href: "/case-studies" },
+const navItems = [
+  { name: "Work", href: "/" },
+  { name: "Fun", href: "/fun" },
+  { name: "Notes", href: "/notes" },
   { name: "About", href: "/about" },
 ];
 
-export function Navbar() {
+export function SidebarNav() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto flex h-16 items-center justify-between">
-        <div className="flex items-center">
-          <Link href="/" className="text-xl font-bold text-foreground">
-            Shrey
+    <aside className="w-full md:w-48 md:fixed md:top-0 md:left-0 md:h-screen flex flex-col justify-between p-6 md:p-10 border-b md:border-b-0 md:border-r border-border bg-background z-30">
+      <div className="space-y-12">
+        <div>
+          <Link href="/" className="text-sm font-semibold tracking-tight text-foreground hover:opacity-80 transition-opacity">
+            Shreyash Chavan
           </Link>
         </div>
 
-        <nav className="hidden md:flex items-center space-x-8">
-          {navigation.map((item) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              className={cn(
-                "text-sm font-medium transition-colors",
-                pathname === item.href
-                  ? "text-foreground"
-                  : "text-muted-foreground hover:text-foreground"
-              )}
-            >
-              {item.name}
-            </Link>
-          ))}
+        <nav className="flex md:flex-col space-x-6 md:space-x-0 md:space-y-3 overflow-x-auto pb-2 md:pb-0">
+          {navItems.map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={cn(
+                  "text-sm font-medium transition-colors relative inline-block py-1",
+                  isActive
+                    ? "text-primary font-semibold"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                {isActive && (
+                  <span className="hidden md:inline-block absolute -left-3 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-primary" />
+                )}
+                {item.name}
+              </Link>
+            );
+          })}
         </nav>
-
-        <div className="md:hidden">
-          <Link href="/about" className="text-sm font-medium">
-            Menu
-          </Link>
-        </div>
       </div>
-    </header>
+
+      <div className="hidden md:flex items-center space-x-2 text-xs text-muted-foreground pt-6">
+        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+        <span>12 online</span>
+      </div>
+    </aside>
   );
 }
