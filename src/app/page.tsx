@@ -110,9 +110,9 @@ export default function HomePage() {
           </div>
 
           {/* View Work CTA */}
-          <Button variant="outline" size="lg">
+          <Button variant="default" size="lg" className="inline-flex items-center justify-center">
             <Link href="/case-studies" className="block">
-              View My Work →
+              View My Work <span className="ml-2">→</span>
             </Link>
           </Button>
         </header>
@@ -127,7 +127,12 @@ export default function HomePage() {
                 idx % 2 !== 0 ? "md:mt-16" : "" // Staggered effect
               )}
             >
-              <Link href={project.href} className="block focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-lg">
+              <Link
+                href={project.href}
+                className={cn(
+                  "group/link block relative focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-lg overflow-hidden rounded-md hover:shadow-lg hover:-translate-y-1 transition-all duration-200",
+                )}
+              >
                 <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-muted mb-4">
                   <img
                     src={project.image}
@@ -155,11 +160,11 @@ export default function HomePage() {
             <span className="w-2.5 h-2.5 rounded-full bg-accent" aria-hidden="true" />
           </div>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-            <Link href="#" className="hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors">LinkedIn</Link>
-            <Link href="#" className="hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors">Email</Link>
-            <Link href="#" className="hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors">X</Link>
-            <Link href="#" className="hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors">Instagram</Link>
-            <Link href="#" className="hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors">Devpost</Link>
+            <Link href="#" className="underline decoration-muted-foreground/30 hover:decoration-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors">LinkedIn</Link>
+            <Link href="#" className="underline decoration-muted-foreground/30 hover:decoration-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors">Email</Link>
+            <Link href="#" className="underline decoration-muted-foreground/30 hover:decoration-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors">X</Link>
+            <Link href="#" className="underline decoration-muted-foreground/30 hover:decoration-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors">Instagram</Link>
+            <Link href="#" className="underline decoration-muted-foreground/30 hover:decoration-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors">Devpost</Link>
           </div>
         </footer>
       </main>
