@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { SidebarNav } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { cn } from "@/lib/utils";
 
 export default function SCMCaseStudyPage() {
   return (
@@ -37,6 +41,8 @@ export default function SCMCaseStudyPage() {
             </div>
           </div>
 
+          <Separator className="my-12" />
+
           {/* The Problem & Context */}
           <section className="mb-16">
             <h2 className="text-2xl font-bold text-foreground mb-6 font-serif">
@@ -59,6 +65,8 @@ export default function SCMCaseStudyPage() {
               cognitive load and accelerated development cycles.
             </p>
           </section>
+
+          <Separator className="my-12" />
 
           {/* Understanding the User */}
           <section className="mb-16">
@@ -104,6 +112,8 @@ export default function SCMCaseStudyPage() {
             </ul>
           </section>
 
+          <Separator className="my-12" />
+
           {/* Design Process */}
           <section className="mb-16">
             <h2 className="text-2xl font-bold text-foreground mb-6 font-serif">
@@ -148,6 +158,8 @@ export default function SCMCaseStudyPage() {
               the entire workflow feel more connected."
             </blockquote>
           </section>
+
+          <Separator className="my-12" />
 
           {/* Final Solution */}
           <section className="mb-16">
@@ -204,6 +216,8 @@ export default function SCMCaseStudyPage() {
             </p>
           </section>
 
+          <Separator className="my-12" />
+
           {/* Impact */}
           <section className="mb-16">
             <h2 className="text-2xl font-bold text-foreground mb-6 font-serif">
@@ -211,22 +225,26 @@ export default function SCMCaseStudyPage() {
             </h2>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-6">
-              <div className="border border-border bg-card rounded-lg p-6 text-center">
-                <p className="text-3xl font-bold text-accent mb-2">
-                  Measured Improvement
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  Reduced resolution times and streamlined collaboration
-                </p>
-              </div>
-              <div className="border border-border bg-card rounded-lg p-6 text-center">
-                <p className="text-3xl font-bold text-accent mb-2">
-                  92%
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  User satisfaction with the new workflow
-                </p>
-              </div>
+              <Card>
+                <CardContent className="p-6 text-center">
+                  <p className="text-3xl font-bold text-accent mb-2">
+                    Measured Improvement
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    Reduced resolution times and streamlined collaboration
+                  </p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-6 text-center">
+                  <Badge variant="default" className="text-3xl font-bold mb-2">
+                    92%
+                  </Badge>
+                  <p className="text-sm text-muted-foreground">
+                    User satisfaction with the new workflow
+                  </p>
+                </CardContent>
+              </Card>
             </div>
 
             <h3 className="text-lg font-medium text-foreground mt-8 mb-4">
@@ -253,6 +271,8 @@ export default function SCMCaseStudyPage() {
               </li>
             </ul>
           </section>
+
+          <Separator className="my-12" />
 
           {/* Next steps / Reflection */}
           <section>

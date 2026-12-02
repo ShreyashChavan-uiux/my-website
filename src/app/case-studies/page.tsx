@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { SidebarNav } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 const caseStudies = [
   {
@@ -24,34 +26,29 @@ export default function CaseStudiesPage() {
 
           <div className="space-y-12">
             {caseStudies.map((study) => (
-              <article
+              <Link
                 key={study.slug}
-                className="border border-border bg-card rounded-lg p-6 hover:shadow-lg transition-shadow duration-200"
+                href={`/case-studies/${study.slug}`}
+                className="block border border-border bg-card rounded-lg p-6 hover:shadow-lg transition-shadow duration-200"
               >
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
-                  <h2 className="text-2xl font-bold text-foreground mb-4 md:mb-0 font-serif">
-                    <Link
-                      href={`/case-studies/${study.slug}`}
-                      className="hover:text-accent transition-colors"
-                    >
-                      {study.title}
-                    </Link>
+                <CardHeader className="p-0 mb-4">
+                  <h2 className="text-2xl font-bold text-foreground font-serif">
+                    {study.title}
                   </h2>
-                </div>
-                <p className="text-muted-foreground mb-4 leading-relaxed">
-                  {study.excerpt}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {study.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-0.5 text-xs font-medium text-muted-foreground bg-muted rounded"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </article>
+                </CardHeader>
+                <CardContent className="p-0">
+                  <p className="text-muted-foreground mb-4 leading-relaxed">
+                    {study.excerpt}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {study.tags.map((tag) => (
+                      <Badge key={tag} variant="outline" className="text-xs">
+                        {tag}
+                      </Badge>
+                    ))}
+                  </div>
+                </CardContent>
+              </Link>
             ))}
           </div>
         </section>

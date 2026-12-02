@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { SidebarNav } from "@/components/navbar";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 const projects = [
   {

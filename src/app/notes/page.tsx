@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SidebarNav } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function NotesPage() {
   return (
@@ -16,29 +17,31 @@ export default function NotesPage() {
             This section is coming soon. Here's where I'll share design insights, process notes, and learnings from projects!
           </p>
 
-          <div className="border border-border bg-card rounded-lg p-6 mb-8">
-            <h2 className="text-2xl font-bold text-foreground mb-4 font-serif">
-              Upcoming Content
-            </h2>
-            <ul className="space-y-3 text-muted-foreground">
-              <li className="flex items-center">
-                <span className="w-2 h-2 rounded-full bg-accent mr-3" />
-                <span>Design process breakdowns</span>
-              </li>
-              <li className="flex items-center">
-                <span className="w-2 h-2 rounded-full bg-accent mr-3" />
-                <span>User research insights</span>
-              </li>
-              <li className="flex items-center">
-                <span className="w-2 h-2 rounded-full bg-accent mr-3" />
-                <span>Tool recommendations and workflows</span>
-              </li>
-            </ul>
-          </div>
+          <Card>
+            <CardHeader>
+              <CardTitle className="font-serif">Upcoming Content</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-3 text-muted-foreground">
+                <li className="flex items-center">
+                  <span className="w-2 h-2 rounded-full bg-accent mr-3" />
+                  <span>Design process breakdowns</span>
+                </li>
+                <li className="flex items-center">
+                  <span className="w-2 h-2 rounded-full bg-accent mr-3" />
+                  <span>User research insights</span>
+                </li>
+                <li className="flex items-center">
+                  <span className="w-2 h-2 rounded-full bg-accent mr-3" />
+                  <span>Tool recommendations and workflows</span>
+                </li>
+              </ul>
+            </CardContent>
+          </Card>
 
           <Link
             href="/"
-            className="inline-block px-6 py-3 rounded-md border border-accent text-accent font-medium hover:bg-accent hover:text-background transition-colors duration-200"
+            className="inline-block mt-8 px-6 py-3 rounded-md border border-accent text-accent font-medium hover:bg-accent hover:text-background transition-colors duration-200"
           >
             ← Back to Home
           </Link>

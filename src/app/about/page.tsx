@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { SidebarNav } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 export default function AboutPage() {
   return (
@@ -20,52 +22,58 @@ export default function AboutPage() {
               processes that prioritize real-world impact.
             </p>
 
-            <div>
-              <h2 className="text-2xl font-bold text-foreground mb-4 font-serif">
-                Philosophy
-              </h2>
-              <p className="text-muted-foreground leading-relaxed">
-                I believe in designing for accessibility, empathy, and
-                measurable outcomes. Every design decision starts with
-                understanding users' needs, challenges, and aspirations.
-              </p>
-            </div>
+            <Card>
+              <CardHeader>
+                <CardTitle className="font-serif">Philosophy</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground leading-relaxed">
+                  I believe in designing for accessibility, empathy, and
+                  measurable outcomes. Every design decision starts with
+                  understanding users' needs, challenges, and aspirations.
+                </p>
+              </CardContent>
+            </Card>
 
-            <div>
-              <h2 className="text-2xl font-bold text-foreground mb-4 font-serif">
-                Experience
-              </h2>
-              <ul className="space-y-3 text-muted-foreground">
-                <li>
-                  <strong className="text-foreground">Product Designer</strong>{" "}
-                  – Various Companies (2020-Present)
-                </li>
-                <li>
-                  <strong className="text-foreground">UX Researcher</strong>{" "}
-                  – Focused on user-centered design methodologies
-                </li>
-                <li>
-                  <strong className="text-foreground">Frontend Development</strong>{" "}
-                  – Collaboration with engineering teams
-                </li>
-              </ul>
-            </div>
+            <Card>
+              <CardHeader>
+                <CardTitle className="font-serif">Experience</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-3 text-muted-foreground">
+                  <li>
+                    <strong className="text-foreground">Product Designer</strong>{" "}
+                    – Various Companies (2020-Present)
+                  </li>
+                  <li>
+                    <strong className="text-foreground">UX Researcher</strong>{" "}
+                    – Focused on user-centered design methodologies
+                  </li>
+                  <li>
+                    <strong className="text-foreground">Frontend Development</strong>{" "}
+                    – Collaboration with engineering teams
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
 
-            <div>
-              <h2 className="text-2xl font-bold text-foreground mb-4 font-serif">
-                Contact
-              </h2>
-              <p className="text-muted-foreground leading-relaxed">
-                I'm always open to discussing new opportunities and interesting
-                challenges. Feel free to reach out!
-              </p>
-              <Link
-                href="mailto:hello@example.com"
-                className="text-accent hover:underline text-lg font-medium"
-              >
-                hello@example.com
-              </Link>
-            </div>
+            <Card>
+              <CardHeader>
+                <CardTitle className="font-serif">Contact</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground leading-relaxed mb-4">
+                  I'm always open to discussing new opportunities and interesting
+                  challenges. Feel free to reach out!
+                </p>
+                <Link
+                  href="mailto:hello@example.com"
+                  className="text-accent hover:underline text-lg font-medium"
+                >
+                  hello@example.com
+                </Link>
+              </CardContent>
+            </Card>
           </div>
         </section>
       </main>
