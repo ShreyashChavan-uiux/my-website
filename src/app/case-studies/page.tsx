@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Navbar } from "@/components/navbar";
+import { SidebarNav } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 
 const caseStudies = [
@@ -15,7 +15,7 @@ const caseStudies = [
 export default function CaseStudiesPage() {
   return (
     <div className="flex flex-col min-h-screen">
-      <Navbar />
+      <SidebarNav />
       <main className="flex-1">
         <section className="py-24">
           <div className="container mx-auto">
