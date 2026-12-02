@@ -4,36 +4,38 @@ import { Footer } from "@/components/footer";
 
 export default function AboutPage() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-background">
       <SidebarNav />
-      <main className="flex-1">
+      <main className="flex-1 md:ml-48 pb-20 px-6 md:px-12 lg:px-20 max-w-3xl mx-auto">
         <section className="py-24">
-          <div className="container mx-auto">
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-12">
-              About
-            </h1>
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-12 font-serif">
+            About
+          </h1>
 
-            <div className="max-w-3xl">
-              <p className="text-lg text-muted-foreground mb-8">
-                I'm a UX Designer passionate about creating intuitive and
-                meaningful digital experiences. My work focuses on deep user
-                research, data-driven decision making, and iterative design
-                processes that prioritize real-world impact.
-              </p>
+          <div className="space-y-8">
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              I'm a UX Designer passionate about creating intuitive and
+              meaningful digital experiences. My work focuses on deep user
+              research, data-driven decision making, and iterative design
+              processes that prioritize real-world impact.
+            </p>
 
-              <h2 className="text-2xl font-bold text-foreground mb-4">
+            <div>
+              <h2 className="text-2xl font-bold text-foreground mb-4 font-serif">
                 Philosophy
               </h2>
-              <p className="text-muted-foreground mb-8">
+              <p className="text-muted-foreground leading-relaxed">
                 I believe in designing for accessibility, empathy, and
                 measurable outcomes. Every design decision starts with
                 understanding users' needs, challenges, and aspirations.
               </p>
+            </div>
 
-              <h2 className="text-2xl font-bold text-foreground mb-4">
+            <div>
+              <h2 className="text-2xl font-bold text-foreground mb-4 font-serif">
                 Experience
               </h2>
-              <ul className="space-y-3 text-muted-foreground mb-8">
+              <ul className="space-y-3 text-muted-foreground">
                 <li>
                   <strong className="text-foreground">Product Designer</strong>{" "}
                   – Various Companies (2020-Present)
@@ -47,18 +49,19 @@ export default function AboutPage() {
                   – Collaboration with engineering teams
                 </li>
               </ul>
+            </div>
 
-              <h2 className="text-2xl font-bold text-foreground mb-4">
+            <div>
+              <h2 className="text-2xl font-bold text-foreground mb-4 font-serif">
                 Contact
               </h2>
-              <p className="text-muted-foreground mb-4">
+              <p className="text-muted-foreground leading-relaxed">
                 I'm always open to discussing new opportunities and interesting
                 challenges. Feel free to reach out!
               </p>
-
               <Link
                 href="mailto:hello@example.com"
-                className="text-primary hover:underline text-lg"
+                className="text-accent hover:underline text-lg font-medium"
               >
                 hello@example.com
               </Link>

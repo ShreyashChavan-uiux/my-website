@@ -14,47 +14,45 @@ const caseStudies = [
 
 export default function CaseStudiesPage() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-background">
       <SidebarNav />
-      <main className="flex-1">
+      <main className="flex-1 md:ml-48 pb-20 px-6 md:px-12 lg:px-20 max-w-3xl mx-auto">
         <section className="py-24">
-          <div className="container mx-auto">
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-12">
-              Work
-            </h1>
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-12 font-serif">
+            Work
+          </h1>
 
-            <div className="space-y-12">
-              {caseStudies.map((study) => (
-                <article
-                  key={study.slug}
-                  className="border border-border rounded-lg p-6 hover:shadow-lg transition-shadow duration-200"
-                >
-                  <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
-                    <h2 className="text-2xl font-bold text-foreground mb-4 md:mb-0">
-                      <Link
-                        href={`/case-studies/${study.slug}`}
-                        className="hover:text-primary transition-colors"
-                      >
-                        {study.title}
-                      </Link>
-                    </h2>
-                  </div>
-                  <p className="text-muted-foreground mb-4 max-w-2xl">
-                    {study.excerpt}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {study.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2.5 py-0.5 text-xs font-medium bg-muted rounded"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </article>
-              ))}
-            </div>
+          <div className="space-y-12">
+            {caseStudies.map((study) => (
+              <article
+                key={study.slug}
+                className="border border-border bg-card rounded-lg p-6 hover:shadow-lg transition-shadow duration-200"
+              >
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                  <h2 className="text-2xl font-bold text-foreground mb-4 md:mb-0 font-serif">
+                    <Link
+                      href={`/case-studies/${study.slug}`}
+                      className="hover:text-accent transition-colors"
+                    >
+                      {study.title}
+                    </Link>
+                  </h2>
+                </div>
+                <p className="text-muted-foreground mb-4 leading-relaxed">
+                  {study.excerpt}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {study.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-0.5 text-xs font-medium text-muted-foreground bg-muted rounded"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
           </div>
         </section>
       </main>

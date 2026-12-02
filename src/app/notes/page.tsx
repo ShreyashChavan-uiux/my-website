@@ -6,44 +6,42 @@ export default function NotesPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <SidebarNav />
-      <main className="flex-1">
+      <main className="flex-1 md:ml-48 pb-20 px-6 md:px-12 lg:px-20 max-w-3xl mx-auto">
         <section className="py-24">
-          <div className="container mx-auto max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-12">
-              Notes
-            </h1>
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-12 font-serif">
+            Notes
+          </h1>
 
-            <p className="text-lg text-muted-foreground mb-8">
-              This section is coming soon. Here's where I'll share design insights, process notes, and learnings from projects!
-            </p>
+          <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
+            This section is coming soon. Here's where I'll share design insights, process notes, and learnings from projects!
+          </p>
 
-            <div className="border border-muted rounded-lg p-6 mb-8">
-              <h2 className="text-2xl font-bold text-foreground mb-4">
-                Upcoming Content
-              </h2>
-              <ul className="space-y-3 text-muted-foreground">
-                <li className="flex items-center">
-                  <span className="w-2 h-2 rounded-full bg-accent mr-3"></span>
-                  <span>Design process breakdowns</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="w-2 h-2 rounded-full bg-accent mr-3"></span>
-                  <span>User research insights</span>
-                </li>
-                <li className="flex items-center">
-                  <span className="w-2 h-2 rounded-full bg-accent mr-3"></span>
-                  <span>Tool recommendations and workflows</span>
-                </li>
-              </ul>
-            </div>
-
-            <Link
-              href="/"
-              className="inline-block px-6 py-3 rounded-md border border-accent text-accent font-medium hover:bg-accent hover:text-background transition-colors duration-200"
-            >
-              ← Back to Home
-            </Link>
+          <div className="border border-border bg-card rounded-lg p-6 mb-8">
+            <h2 className="text-2xl font-bold text-foreground mb-4 font-serif">
+              Upcoming Content
+            </h2>
+            <ul className="space-y-3 text-muted-foreground">
+              <li className="flex items-center">
+                <span className="w-2 h-2 rounded-full bg-accent mr-3" />
+                <span>Design process breakdowns</span>
+              </li>
+              <li className="flex items-center">
+                <span className="w-2 h-2 rounded-full bg-accent mr-3" />
+                <span>User research insights</span>
+              </li>
+              <li className="flex items-center">
+                <span className="w-2 h-2 rounded-full bg-accent mr-3" />
+                <span>Tool recommendations and workflows</span>
+              </li>
+            </ul>
           </div>
+
+          <Link
+            href="/"
+            className="inline-block px-6 py-3 rounded-md border border-accent text-accent font-medium hover:bg-accent hover:text-background transition-colors duration-200"
+          >
+            ← Back to Home
+          </Link>
         </section>
       </main>
       <Footer />

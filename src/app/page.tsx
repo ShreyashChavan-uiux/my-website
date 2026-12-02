@@ -80,12 +80,9 @@ export default function HomePage() {
     <div className="flex flex-col md:flex-row min-h-screen bg-background">
       <SidebarNav />
 
-      <main className="flex-1 md:ml-48 pb-20 px-6 md:px-12 lg:px-20 max-w-6xl mx-auto">
+      <main className="flex-1 md:ml-48 pb-20 px-6 md:px-12 lg:px-20 max-w-3xl mx-auto">
         {/* Hero Section - Storytelling Layout */}
         <header className="pt-24 md:pt-40 pb-24 max-w-3xl">
-          {/* Accent dot positioned for visual interest */}
-          <div className="absolute top-24 -right-8 w-2 h-2 bg-accent rounded-sm hidden lg:block" />
-
           <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] font-serif text-foreground tracking-tight mb-12">
             Shreyash is a product designer who <span className="text-accent">builds for fun.</span>
           </h1>
@@ -153,7 +150,7 @@ export default function HomePage() {
         {/* Footer */}
         <footer className="mt-48 flex flex-col md:flex-row justify-between items-center gap-6 border-t border-border/40 pt-10 text-xs font-medium text-muted-foreground/60 tracking-wider uppercase">
           <div className="flex items-center space-x-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
             <span>12 Online</span>
           </div>
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-2">
