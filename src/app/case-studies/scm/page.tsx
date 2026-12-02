@@ -224,29 +224,6 @@ export default function SCMCaseStudyPage() {
               Impact
             </h2>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-4">
-              <Card>
-                <CardContent className="p-4 text-center">
-                  <p className="text-2xl md:text-3xl font-bold text-accent mb-1">
-                    Measured Improvement
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    Reduced resolution times and streamlined collaboration
-                  </p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="p-4 text-center">
-                  <Badge variant="default" className="text-2xl md:text-3xl font-bold mb-1">
-                    92%
-                  </Badge>
-                  <p className="text-xs text-muted-foreground">
-                    User satisfaction with the new workflow
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
-
             <h3 className="text-lg font-medium text-foreground mt-6 mb-3">
               Key Learnings
             </h3>
