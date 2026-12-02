@@ -81,9 +81,9 @@ export default function HomePage() {
     <div className="flex flex-col md:flex-row min-h-screen bg-background">
       <SidebarNav />
 
-      <main className="flex-1 md:ml-48 pb-12 px-4 md:px-8 lg:px-12 mx-auto">
+      <main className="flex-1 md:ml-48 pb-12 px-4 md:px-8 lg:px-12 max-w-4xl mx-auto">
         {/* Hero Section - Storytelling Layout */}
-        <header className="pt-12 md:pt-16 pb-8 max-w-2xl">
+        <header className="pt-12 md:pt-16 pb-8 max-w-4xl">
           <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] font-serif text-foreground tracking-tight mb-8">
             Shreyash is a product designer who <span className="text-accent font-semibold">builds for fun.</span>
           </h1>
@@ -118,40 +118,27 @@ export default function HomePage() {
           </div>
         </header>
 
-        {/* Project Grid - Staggered Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-10 md:gap-y-16 max-w-4xl">
+        {/* Project Grid - Clean Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12 max-w-4xl">
           {projects.map((project, idx) => (
-            <div
+            <Link
               key={idx}
-              className={cn(
-                "group relative",
-                idx % 2 !== 0 ? "md:mt-16" : "" // Staggered effect
-              )}
+              href={project.href}
+              className="group block focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-lg overflow-hidden rounded-md hover:shadow-lg transition-all duration-150"
             >
-              <Link
-                href={project.href}
-                className={cn(
-                  "group/link block relative focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-lg overflow-hidden rounded-md hover:shadow-lg hover:-translate-y-1 transition-all duration-150",
-                )}
-              >
-                <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-muted mb-4">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="object-cover w-full h-full transition-transform duration-150 ease-in-out group-hover:scale-105"
-                  />
-                  {/* Accent dots like in design system */}
-                  {idx % 3 === 0 && (
-                    <div className="absolute -right-4 top-1/2 w-2.5 h-2.5 bg-accent rounded-sm hidden lg:block opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-hidden="true" />
-                  )}
-                </div>
-                <div className="flex items-baseline space-x-1 text-xs">
-                  <span className="font-semibold text-foreground/90">{project.title}</span>
-                  <span className="text-muted-foreground/50">/</span>
-                  <span className="text-muted-foreground/70">{project.status}</span>
-                </div>
-              </Link>
-            </div>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-muted mb-3">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="object-cover w-full h-full transition-transform duration-150 ease-in-out group-hover:scale-105"
+                />
+              </div>
+              <div className="flex items-baseline space-x-1 text-xs">
+                <span className="font-semibold text-foreground/90">{project.title}</span>
+                <span className="text-muted-foreground/50">/</span>
+                <span className="text-muted-foreground/70">{project.status}</span>
+              </div>
+            </Link>
           ))}
         </div>
       </main>
