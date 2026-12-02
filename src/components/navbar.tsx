@@ -48,7 +48,7 @@ export function SidebarNav() {
       </div>
 
       <div className="hidden md:flex items-center space-x-2 text-xs text-muted-foreground pt-6">
-        <span className="w-2 h-2 rounded-full bg-emerald-500" />
+        <span className="w-1.5 h-1.5 rounded-full bg-accent" />
         <span>12 online</span>
       </div>
     </aside>
