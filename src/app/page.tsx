@@ -83,9 +83,9 @@ export default function HomePage() {
     <div className="flex flex-col md:flex-row min-h-screen bg-background">
       <SidebarNav />
 
-      <main className="flex-1 md:ml-48 pb-12 px-4 md:px-8 lg:px-12 max-w-3xl mx-auto">
+      <main className="flex-1 md:ml-48 pb-12 px-4 md:px-8 lg:px-12 mx-auto">
         {/* Hero Section - Storytelling Layout */}
-        <header className="pt-12 md:pt-16 pb-8 max-w-3xl">
+        <header className="pt-12 md:pt-16 pb-8 max-w-2xl">
           <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] font-serif text-foreground tracking-tight mb-8">
             Shreyash is a product designer who <span className="text-accent">builds for fun.</span>
           </h1>
@@ -118,7 +118,7 @@ export default function HomePage() {
         </header>
 
         {/* Project Grid - Staggered Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-10 md:gap-y-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-10 md:gap-y-16 max-w-4xl">
           {projects.map((project, idx) => (
             <div
               key={idx}
