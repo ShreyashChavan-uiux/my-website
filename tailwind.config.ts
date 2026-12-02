@@ -7,18 +7,20 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["Space Grotesk", "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ["Georgia", "Times New Roman", "serif"],
+        mono: ["JetBrains Mono", "monospace"],
       },
       colors: {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         primary: "hsl(var(--primary))",
-        primaryForeground: "hsl(var(--primary-foreground))",
+        accent: "hsl(var(--accent))",
         muted: "hsl(var(--muted))",
         mutedForeground: "hsl(var(--muted-foreground))",
         border: "hsl(var(--border))",
         card: {
-          background: "hsl(var(--card-background))",
+          background: "hsl(var(--card-bg))",
           foreground: "hsl(var(--card-foreground))",
         },
       },

@@ -10,13 +10,13 @@ export function Footer() {
           <div className="flex space-x-6">
             <Link
               href="/case-studies"
-              className="hover:text-foreground transition-colors"
+              className="hover:text-accent transition-colors"
             >
               Work
             </Link>
             <Link
               href="/about"
-              className="hover:text-foreground transition-colors"
+              className="hover:text-accent transition-colors"
             >
               About
             </Link>

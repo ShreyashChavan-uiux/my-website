@@ -33,12 +33,12 @@ export function SidebarNav() {
                 className={cn(
                   "text-sm font-medium transition-colors relative inline-block py-1",
                   isActive
-                    ? "text-primary font-semibold"
+                    ? "text-accent font-semibold"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 {isActive && (
-                  <span className="hidden md:inline-block absolute -left-3 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-primary" />
+                  <span className="hidden md:inline-block absolute -left-3 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-accent" />
                 )}
                 {item.name}
               </Link>
@@ -48,7 +48,7 @@ export function SidebarNav() {
       </div>
 
       <div className="hidden md:flex items-center space-x-2 text-xs text-muted-foreground pt-6">
-        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+        <span className="w-2 h-2 rounded-full bg-emerald-500" />
         <span>12 online</span>
       </div>
     </aside>

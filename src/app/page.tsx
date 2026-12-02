@@ -77,61 +77,70 @@ const projects = [
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col md:flex-row min-h-screen bg-[#fbfbfb] dark:bg-[#0e0e0e]">
+    <div className="flex flex-col md:flex-row min-h-screen bg-background">
       <SidebarNav />
 
-      <main className="flex-1 md:ml-48 pb-20 px-6 md:px-12 lg:px-20">
-        {/* Hero Section */}
-        <header className="pt-24 md:pt-40 pb-24 max-w-4xl relative">
-          {/* Subtle accent dot like in the screenshot */}
-          <div className="absolute top-24 -right-8 w-2 h-2 bg-[#ff5722] rounded-sm hidden lg:block" />
+      <main className="flex-1 md:ml-48 pb-20 px-6 md:px-12 lg:px-20 max-w-6xl mx-auto">
+        {/* Hero Section - Storytelling Layout */}
+        <header className="pt-24 md:pt-40 pb-24 max-w-3xl">
+          {/* Accent dot positioned for visual interest */}
+          <div className="absolute top-24 -right-8 w-2 h-2 bg-accent rounded-sm hidden lg:block" />
 
-          <h1 className="text-[2.75rem] md:text-[3.5rem] lg:text-[4.25rem] leading-[1.1] font-serif text-foreground tracking-tight mb-16">
-            Shreyash is a product designer who builds for fun.
+          <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] font-serif text-foreground tracking-tight mb-12">
+            Shreyash is a product designer who <span className="text-accent">builds for fun.</span>
           </h1>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 max-w-3xl">
+          {/* Currently / Previously Section */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 mb-16">
             <div className="space-y-4">
-              <h2 className="text-[10px] uppercase tracking-[0.2em] font-bold text-muted-foreground/60">Currently</h2>
+              <h2 className="text-xs uppercase tracking-[0.2em] font-bold text-muted-foreground/60">Currently</h2>
               <p className="text-[15px] leading-relaxed text-foreground/80 font-medium">
-                Designing @ <Link href="https://ramp.com" className="underline underline-offset-4 decoration-muted-foreground/30 hover:decoration-primary transition-colors">Ramp</Link>
+                Designing @ <Link href="https://ramp.com" className="underline underline-offset-4 decoration-muted-foreground/30 hover:decoration-accent transition-colors">Ramp</Link>
                 <br />
                 in Mumbai, India
               </p>
             </div>
             <div className="space-y-4">
-              <h2 className="text-[10px] uppercase tracking-[0.2em] font-bold text-muted-foreground/60">Previously</h2>
+              <h2 className="text-xs uppercase tracking-[0.2em] font-bold text-muted-foreground/60">Previously</h2>
               <p className="text-[15px] leading-relaxed text-foreground/80 font-medium">
-                Design engineered @ <Link href="#" className="underline underline-offset-4 decoration-muted-foreground/30 hover:decoration-primary transition-colors">Notion</Link>, engineered @ Bloomberg,
-                designed @ 1Password, <Link href="/about" className="underline underline-offset-4 decoration-muted-foreground/30 hover:decoration-primary transition-colors">and more</Link>.
+                Design engineered @ <Link href="#" className="underline underline-offset-4 decoration-muted-foreground/30 hover:decoration-accent transition-colors">Notion</Link>, engineered @ Bloomberg,
+                designed @ 1Password, <Link href="/about" className="underline underline-offset-4 decoration-muted-foreground/30 hover:decoration-accent transition-colors">and more</Link>.
               </p>
             </div>
           </div>
+
+          {/* View Work CTA */}
+          <Link
+            href="/case-studies"
+            className="inline-block px-6 py-3 rounded-md border border-accent text-accent font-medium hover:bg-accent hover:text-background transition-colors duration-200"
+          >
+            View My Work →
+          </Link>
         </header>
 
-        {/* Project Grid */}
+        {/* Project Grid - Staggered Layout */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16 md:gap-y-32">
           {projects.map((project, idx) => (
             <div
               key={idx}
               className={cn(
                 "group relative",
-                idx % 2 !== 0 ? "md:mt-32" : "" // Staggered effect
+                idx % 2 !== 0 ? "md:mt-16" : "" // Staggered effect
               )}
             >
               <Link href={project.href} className="block">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-muted mb-4">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-muted mb-4">
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="object-cover w-full h-full transition-transform duration-700 ease-in-out group-hover:scale-105"
+                    className="object-cover w-full h-full transition-transform duration-500 ease-in-out group-hover:scale-105"
                   />
-                  {/* Staggered accent dots like in screenshot */}
+                  {/* Accent dots like in design system */}
                   {idx % 3 === 0 && (
-                    <div className="absolute -right-4 top-1/2 w-2 h-2 bg-[#ff5722] rounded-sm hidden lg:block opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <div className="absolute -right-4 top-1/2 w-2 h-2 bg-accent rounded-sm hidden lg:block opacity-0 group-hover:opacity-100 transition-opacity" />
                   )}
                 </div>
-                <div className="flex items-baseline space-x-1 text-[13px]">
+                <div className="flex items-baseline space-x-1 text-xs">
                   <span className="font-semibold text-foreground/90">{project.title}</span>
                   <span className="text-muted-foreground/50">/</span>
                   <span className="text-muted-foreground/70">{project.status}</span>
@@ -142,17 +151,17 @@ export default function HomePage() {
         </div>
 
         {/* Footer */}
-        <footer className="mt-48 flex flex-col md:flex-row justify-between items-center gap-6 border-t border-border/40 pt-10 text-[11px] font-medium text-muted-foreground/60 tracking-wider uppercase">
+        <footer className="mt-48 flex flex-col md:flex-row justify-between items-center gap-6 border-t border-border/40 pt-10 text-xs font-medium text-muted-foreground/60 tracking-wider uppercase">
           <div className="flex items-center space-x-2">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
             <span>12 Online</span>
           </div>
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-2">
-            <Link href="#" className="hover:text-primary transition-colors">LinkedIn</Link>
-            <Link href="#" className="hover:text-primary transition-colors">Email</Link>
-            <Link href="#" className="hover:text-primary transition-colors">X</Link>
-            <Link href="#" className="hover:text-primary transition-colors">Instagram</Link>
-            <Link href="#" className="hover:text-primary transition-colors">Devpost</Link>
+            <Link href="#" className="hover:text-accent transition-colors">LinkedIn</Link>
+            <Link href="#" className="hover:text-accent transition-colors">Email</Link>
+            <Link href="#" className="hover:text-accent transition-colors">X</Link>
+            <Link href="#" className="hover:text-accent transition-colors">Instagram</Link>
+            <Link href="#" className="hover:text-accent transition-colors">Devpost</Link>
           </div>
         </footer>
       </main>

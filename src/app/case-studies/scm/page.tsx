@@ -4,7 +4,7 @@ import { Footer } from "@/components/footer";
 
 export default function SCMCaseStudyPage() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-background">
       <SidebarNav />
       <main className="flex-1">
         <section className="py-24">
