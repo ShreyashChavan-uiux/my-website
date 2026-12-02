@@ -2,9 +2,6 @@ import Link from "next/link";
 import { SidebarNav } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 
 const projects = [
   {
@@ -96,7 +93,7 @@ export default function HomePage() {
             <div className="space-y-3">
               <h2 className="text-xs uppercase tracking-[0.2em] font-bold text-muted-foreground/60">Currently</h2>
               <p className="text-[15px] leading-relaxed text-foreground/80 font-medium">
-                Designing @ <Link href="https://ramp.com" className="underline underline-offset-4 decoration-muted-foreground/30 hover:decoration-accent transition-colors">Ramp</Link>
+                Designing @ <Link href="https://ramp.com" className="underline underline-offset-4 decoration-muted-foreground/30 hover:decoration-accent transition-all duration-150">Ramp</Link>
                 <br />
                 in Mumbai, India
               </p>
@@ -104,18 +101,21 @@ export default function HomePage() {
             <div className="space-y-3">
               <h2 className="text-xs uppercase tracking-[0.2em] font-bold text-muted-foreground/60">Previously</h2>
               <p className="text-[15px] leading-relaxed text-foreground/80 font-medium">
-                Design engineered @ <Link href="#" className="underline underline-offset-4 decoration-muted-foreground/30 hover:decoration-accent transition-colors">Notion</Link>, engineered @ Bloomberg,
-                designed @ 1Password, <Link href="/about" className="underline underline-offset-4 decoration-muted-foreground/30 hover:decoration-accent transition-colors">and more</Link>.
+                Design engineered @ <Link href="#" className="underline underline-offset-4 decoration-muted-foreground/30 hover:decoration-accent transition-all duration-150">Notion</Link>, engineered @ Bloomberg,
+                designed @ 1Password, <Link href="/about" className="underline underline-offset-4 decoration-muted-foreground/30 hover:decoration-accent transition-all duration-150">and more</Link>.
               </p>
             </div>
           </div>
 
           {/* View Work CTA */}
-          <Button variant="default" size="lg" className="inline-flex items-center justify-center">
-            <Link href="/case-studies" className="block">
+          <div className="inline-block">
+            <Link
+              href="/case-studies"
+              className="inline-flex items-center justify-center px-8 py-3 text-sm font-medium text-foreground bg-card border border-border rounded-md hover:bg-muted hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-md transition-all duration-150"
+            >
               View My Work <span className="ml-2">→</span>
             </Link>
-          </Button>
+          </div>
         </header>
 
         {/* Project Grid - Staggered Layout */}
@@ -131,18 +131,18 @@ export default function HomePage() {
               <Link
                 href={project.href}
                 className={cn(
-                  "group/link block relative focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-lg overflow-hidden rounded-md hover:shadow-lg hover:-translate-y-1 transition-all duration-200",
+                  "group/link block relative focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-lg overflow-hidden rounded-md hover:shadow-lg hover:-translate-y-1 transition-all duration-150",
                 )}
               >
                 <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-muted mb-4">
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="object-cover w-full h-full transition-transform duration-500 ease-in-out group-hover:scale-105"
+                    className="object-cover w-full h-full transition-transform duration-150 ease-in-out group-hover:scale-105"
                   />
                   {/* Accent dots like in design system */}
                   {idx % 3 === 0 && (
-                    <div className="absolute -right-4 top-1/2 w-2.5 h-2.5 bg-accent rounded-sm hidden lg:block opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
+                    <div className="absolute -right-4 top-1/2 w-2.5 h-2.5 bg-accent rounded-sm hidden lg:block opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-hidden="true" />
                   )}
                 </div>
                 <div className="flex items-baseline space-x-1 text-xs">
@@ -155,7 +155,7 @@ export default function HomePage() {
           ))}
         </div>
       </main>
+      <Footer />
     </div>
-    <Footer />
   );
 }

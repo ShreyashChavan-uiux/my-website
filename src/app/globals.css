@@ -1,5 +1,5 @@
-/* Google Fonts - Space Grotesk and JetBrains Mono */
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap');
+/* Google Fonts - Crimson Pro (headings) and Inter (body) matching rachelchen.tech style */
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -91,10 +91,12 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Crimson Pro", Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", monospace;
   --font-heading: var(--font-serif);
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
   --color-sidebar-ring: var(--ring);
   --color-sidebar-border: var(--border);
   --color-sidebar-accent-foreground: var(--foreground);
@@ -171,11 +173,11 @@ h4 { font-size: 1.25rem; line-height: 1.4; }
   border-radius: 10px;
 }
 
-/* Smooth Transitions for Interactive Elements */
+/* Smooth Transitions for Interactive Elements - rachelchen.tech standard */
 * {
-  transition-property: color, background-color, border-color, text-decoration-color, opacity;
+  transition-property: color, background-color, border-color, text-decoration-color, opacity, transform, box-shadow;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 200ms;
+  transition-duration: 150ms;
 }
 
 /* Focus States for Accessibility */
