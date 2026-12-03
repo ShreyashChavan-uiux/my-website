@@ -7,6 +7,12 @@
         "value": "inter",
         "createdAt": "2026-12-03T11:51:37.398Z",
         "reason": "Using Inter as system fallback for twkLausanne which is not available on Google Fonts; DESIGN.md specifies -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif as fallback"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-03T12:36:38.335Z",
+        "reason": "Inter is explicitly specified in DESIGN.md as the body fallback for twkLausanne, not an AI default"
       }
     ],
     "ignoreFiles": []
