@@ -26,15 +26,15 @@ export default function FunPage() {
             <CardContent>
               <ul className="space-y-2 text-muted-foreground">
                 <li className="flex items-center">
-                  <span className="w-2 h-2 rounded-full bg-accent mr-3" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/40 mr-3" />
                   <span>Design experiments and prototypes</span>
                 </li>
                 <li className="flex items-center">
-                  <span className="w-2 h-2 rounded-full bg-accent mr-3" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/40 mr-3" />
                   <span>Creative coding projects</span>
                 </li>
                 <li className="flex items-center">
-                  <span className="w-2 h-2 rounded-full bg-accent mr-3" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/40 mr-3" />
                   <span>Design tools and utilities</span>
                 </li>
               </ul>

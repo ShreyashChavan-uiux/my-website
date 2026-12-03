@@ -25,15 +25,15 @@ export default function NotesPage() {
             <CardContent>
               <ul className="space-y-2 text-muted-foreground">
                 <li className="flex items-center">
-                  <span className="w-2 h-2 rounded-full bg-accent mr-3" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/40 mr-3" />
                   <span>Design process breakdowns</span>
                 </li>
                 <li className="flex items-center">
-                  <span className="w-2 h-2 rounded-full bg-accent mr-3" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/40 mr-3" />
                   <span>User research insights</span>
                 </li>
                 <li className="flex items-center">
-                  <span className="w-2 h-2 rounded-full bg-accent mr-3" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/40 mr-3" />
                   <span>Tool recommendations and workflows</span>
                 </li>
               </ul>

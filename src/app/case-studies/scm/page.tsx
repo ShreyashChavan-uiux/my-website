@@ -153,7 +153,7 @@ export default function SCMCaseStudyPage() {
               interaction patterns.
             </p>
 
-            <blockquote className="mt-4 pt-4 border-l-4 border-border text-muted-foreground italic">
+            <blockquote className="mt-4 pt-4 pl-4 border-l-4 border-border text-muted-foreground italic">
               "The unified timeline view reduced context-switching and made
               the entire workflow feel more connected."
             </blockquote>
