@@ -45,7 +45,7 @@ export default function CaseStudiesPage() {
       <SidebarNav />
       <main className="flex-1 md:ml-48 pb-12 px-4 md:px-8 lg:px-12 max-w-4xl mx-auto">
         <section className="py-16">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-8 font-display">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-foreground mb-8 font-display">
             Case Studies
           </h1>
 
@@ -58,11 +58,11 @@ export default function CaseStudiesPage() {
                 >
                   <div className="border border-border bg-card rounded-lg p-6 glass">
                     <div className="flex items-center gap-2 mb-3">
-                      <Badge variant="outline" className="text-xs">
+                      <Badge variant="outline" className="text-xs font-mono tracking-wide">
                         {study.category}
                       </Badge>
                     </div>
-                    <h2 className="text-2xl font-bold text-foreground font-display mb-3">
+                    <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground font-display mb-3">
                       {study.title}
                     </h2>
                     <p className="text-muted-foreground mb-3 leading-relaxed">
@@ -89,7 +89,7 @@ export default function CaseStudiesPage() {
             <div className="flex justify-center">
               <Link
                 href="/about"
-                className={actionButtonVariants({ variant: "default" })}
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-card px-5 py-2 text-sm font-medium text-foreground glass hover:bg-muted hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-md transition-colors duration-150"
               >
                 Get in Touch
               </Link>

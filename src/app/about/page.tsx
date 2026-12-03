@@ -10,7 +10,7 @@ export default function AboutPage() {
       <SidebarNav />
       <main className="flex-1 md:ml-48 pb-12 px-4 md:px-8 lg:px-12 max-w-3xl mx-auto">
         <section className="py-16">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-8 font-display">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-foreground mb-8 font-display">
             About the designer
           </h1>
 
@@ -25,7 +25,9 @@ export default function AboutPage() {
             <Reveal>
               <Card>
                 <CardHeader>
-                  <CardTitle className="font-display">Philosophy</CardTitle>
+                  <h3 className="text-xl md:text-2xl font-semibold tracking-tight text-foreground font-display mb-3">
+                    Philosophy
+                  </h3>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground leading-relaxed">
@@ -40,7 +42,9 @@ export default function AboutPage() {
             <Reveal>
               <Card>
                 <CardHeader>
-                  <CardTitle className="font-display">Experience</CardTitle>
+                  <h3 className="text-xl md:text-2xl font-semibold tracking-tight text-foreground font-display mb-3">
+                  Experience
+                </h3>
                 </CardHeader>
                 <CardContent>
                   <ul className="space-y-2 text-muted-foreground">

@@ -1,13 +1,12 @@
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
 
 const CURRENT_YEAR = 2026;
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-muted/20">
-      <div className="mx-auto py-8 px-4 md:px-6 max-w-3xl">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
+    <footer className="w-full border-t border-border bg-muted/20">
+      <div className="max-w-4xl mx-auto px-4 md:px-8">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 py-8 text-sm text-muted-foreground">
           <div className="flex items-center gap-4">
             <Link
               href="/case-studies"

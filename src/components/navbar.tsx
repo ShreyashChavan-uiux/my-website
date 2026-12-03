@@ -65,7 +65,7 @@ export function SidebarNav() {
         <div className="space-y-12">
           <Link
             href="/"
-            className="text-sm font-semibold tracking-tight text-foreground hover:opacity-80 transition-opacity"
+            className="text-sm font-semibold tracking-tight text-foreground hover:text-accent transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
           >
             Shreyash Chavan
           </Link>
@@ -84,7 +84,15 @@ export function SidebarNav() {
                       : "text-muted-foreground hover:text-foreground"
                   )}
                 >
-                  {item.name}
+                  <span className="relative inline-block">
+                    {item.name}
+                    <span
+                      className={cn(
+                        "absolute bottom-[-2px] left-0 w-full h-0.5 bg-accent transform scale-x-0 transition-transform duration-150 ease-out",
+                        isActive ? "scale-x-100" : "group-hover:scale-x-100"
+                      )}
+                    />
+                  </span>
                 </Link>
               );
             })}
@@ -117,7 +125,7 @@ export function SidebarNav() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 0.5 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 bg-background/80 backdrop-blur-sm z-40"
+                className="fixed inset-0 bg-background/80 backdrop-blur-sm cursor-pointer z-40"
                 onClick={() => setMobileOpen(false)}
               />
 
