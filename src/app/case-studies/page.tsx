@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SidebarNav } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Badge } from "@/components/ui/badge";
+import { Reveal, Stagger } from "@/components/motion";
 
 const caseStudies = [
   {
@@ -19,35 +20,36 @@ export default function CaseStudiesPage() {
       <SidebarNav />
       <main className="flex-1 md:ml-48 pb-12 px-4 md:px-8 lg:px-12 max-w-4xl mx-auto">
         <section className="py-16">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-8 font-serif">
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-8 font-display">
             Work
           </h1>
 
-          <div className="space-y-6">
+          <Stagger className="space-y-6">
             {caseStudies.map((study) => (
-              <Link
-                key={study.slug}
-                href={`/case-studies/${study.slug}`}
-                className="group block focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-lg hover:shadow-lg transition-all duration-150"
-              >
-                <div className="border border-border bg-card rounded-lg p-6">
-                  <h2 className="text-2xl font-bold text-foreground font-serif mb-3">
-                    {study.title}
-                  </h2>
-                  <p className="text-muted-foreground mb-3 leading-relaxed">
-                    {study.excerpt}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {study.tags.map((tag) => (
-                      <Badge key={tag} variant="outline" className="text-xs">
-                        {tag}
-                      </Badge>
-                    ))}
+              <Reveal key={study.slug}>
+                <Link
+                  href={`/case-studies/${study.slug}`}
+                  className="group block focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-lg hover:shadow-lg transition-all duration-150"
+                >
+                  <div className="border border-border bg-card rounded-lg p-6 glass">
+                    <h2 className="text-2xl font-bold text-foreground font-display mb-3">
+                      {study.title}
+                    </h2>
+                    <p className="text-muted-foreground mb-3 leading-relaxed">
+                      {study.excerpt}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {study.tags.map((tag) => (
+                        <Badge key={tag} variant="outline" className="text-xs">
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              </Link>
+                </Link>
+              </Reveal>
             ))}
-          </div>
+          </Stagger>
         </section>
       </main>
       <Footer />

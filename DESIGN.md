@@ -1,61 +1,59 @@
 # Design System
 
-Editorial portfolio direction modeled on rachelchen.tech: restrained monochrome with a single blue accent, serif display over clean sans body, generous whitespace, quiet 150ms motion. Precision over decoration — brand lives in typography and spacing, not ornament.
+High-craft modern portfolio in the Linear / Vercel / Stripe vein: dark-mode-first, elevated glass and hairline surfaces, radial spotlight gradients, bento project cards, and spring-physics motion. Tactile and precise — every surface feels layered, every interaction responds.
 
 ## Typography
 
-- **Display/headings:** "Crimson Pro" (serif), weights 500–700, tight tracking (`tracking-tight`), line-height ~1.1–1.2. Applied to all `h1`–`h6` via `globals.css`; use `font-serif` classes only when a non-heading needs it.
-- **Body/UI:** Inter, weight 400–500 for prose, 600 for emphasis. Line-height 1.6, body size 16px. Measure ~65–75ch (`max-w-3xl` prose, `max-w-4xl` grids).
-- **Meta/labels:** 12px (`text-xs`), uppercase, wide tracking (`tracking-[0.2em]`), `text-muted-foreground/60` — for section labels like "Currently"/"Previously". Never above a page heading (no kickers/eyebrows).
-- Scale: h1 `text-4xl md:text-5xl lg:text-6xl`, h2 `text-2xl`, h3 `text-lg`. One obvious step per level; emphasis via weight/size, never gradient text.
+- **Display/headings:** Plus Jakarta Sans (Google Fonts), weights 600–800, tight tracking (`tracking-tight`), line-height 1.1–1.2. High-contrast modern sans — no serif.
+- **Body/UI:** Inter, 400–500 prose, 600 emphasis, line-height 1.6.
+- **Badges/meta:** `ui-monospace` stack (SF Mono / JetBrains Mono fallback), 11–12px, uppercase or `tracking-wide`, muted-foreground — for status chips, section labels, and technical metadata. Monospace is for data and badges, not prose.
+- Scale: h1 `text-4xl md:text-6xl`, h2 `text-2xl md:text-3xl`, h3 `text-lg`. Emphasis via weight/size only, never gradient text on copy.
 
 ## Color
 
-Monochrome + one blue accent. Light is default; dark via `prefers-color-scheme` and `.dark`.
+Dark-first. Default theme is deep near-black; light theme is crisp near-white. Toggle via `.dark` class + `prefers-color-scheme` default.
 
-| Token | Light | Dark | Use |
+| Token | Dark (default) | Light | Use |
 |---|---|---|---|
-| `--background` | `#FAFAFA` | `#09090B` | page |
-| `--foreground` | `#09090B` | `#FAFAFA` | text |
-| `--accent` | `#2563EB` | `#60A5FA` | links, active nav, focus rings, one emphasis per viewport |
-| `--muted-foreground` | `#475569` | `#999` | secondary text |
-| `--border` | `#E4E4E7` | `#262626` | hairlines, separators |
-| `--card` | `#FFFFFF` | `#0A0A0A` | card surfaces |
-| `--primary` | `#18181B` | `#FFFFFF` | solid buttons |
+| `--background` | `#08090A` | `#FAFAFA` | page |
+| `--foreground` | `#F5F6F7` | `#0B0C0D` | text |
+| `--card` | `rgba(255,255,255,0.03)` glass | `#FFFFFF` | elevated surfaces |
+| `--border` | `rgba(255,255,255,0.08)` | `#E4E4E7` | hairlines (1px, low-contrast) |
+| `--accent` | `#7C8CF8` (indigo-violet) | `#5B5BD6` | links, active states, one emphasis per viewport |
+| `--muted-foreground` | `#9BA1A6` | `#52565B` | secondary text |
 
-Rules: the accent is scarce — one blue moment per viewport (active nav dot, link, or CTA). Secondary text tints from the neutral scale, never gray-on-color surfaces. No gradients.
+Rules: hairlines over fills — elevate with 1px borders and soft shadows, not gray blocks. Radial spotlight gradients (accent at ~8% alpha) sit behind hero and key sections as atmosphere, never behind body copy. Accent is scarce: one colored moment per viewport.
 
 ## Spacing & Layout
 
-- Fixed sidebar `w-48` (desktop), full-width top bar (mobile); main content `md:ml-48`, centered `max-w-3xl` (prose) / `max-w-4xl` (grid).
-- Section rhythm: `py-16` page top, `mb-10` between sections, `<Separator className="my-6" />` between major case-study sections.
-- More space above a heading than below it (`mb-4` under h2, `mt-6+` before h3 groups).
-- Cards: thin `border-border`, `rounded-lg`, `p-6`, `bg-card`. No shadows at rest (portfolio grid may lift with `hover:shadow-lg`). No nested cards.
+- Same shell: fixed `w-48` sidebar on desktop, top bar on mobile; content `max-w-4xl` (grids) / `max-w-3xl` (prose).
+- Bento project grid: `md:grid-cols-2`, `gap-4` (tight), generous vertical rhythm (`py-16` page top, `mb-12` between sections).
+- Cards: `rounded-xl`, 1px hairline border, glass `bg-card`, inner padding `p-5`–`p-6`. No nested cards.
+- Floating glass navbar (mobile): fixed bottom, `backdrop-blur-xl`, hairline top border, rounded-full, `bg-background/70`.
 
 ## Motion
 
-One feel everywhere: 150ms, `cubic-bezier(0.4, 0, 0.2, 1)`, applied globally in `globals.css` to color/bg/border/opacity/transform. Interactions are responses, not performances:
+Spring-physics choreography via framer-motion. One motion language:
 
-- Links: underline decoration `/30` → accent + thicker underline on hover.
-- Cards/images: `hover:scale-105` on images, `hover:shadow-lg` on wrappers.
-- No entrance animations, no parallax, no ambient loops.
+- **Springs:** `stiffness 260, damping 24` for entrances; `stiffness 300, damping 30` for hovers. No bounce/elastic overshoot by reflex.
+- **Page entrance:** staggered fade+rise (opacity 0→1, y 16→0, 40–60ms stagger, capped at ~400ms total) on hero and primary content. Content is visible without JS (animate from visible defaults; CSS-only fallback via `@media (prefers-reduced-motion)`).
+- **Hover:** magnetic tilt on project cards (rotateX/rotateY ≤6°, perspective 1000px, spring return); child carries motion (`.card:hover .card-surface`), hovered element's pointer target never moves. Scale 1.02 max.
+- **Feedback:** 150ms color/border responses; press states scale 0.98.
+- **Reduced motion:** `useReducedMotion()` gates all transforms; opacity/color transitions remain.
+- Exit faster than entrance. One authored focal moment per page (hero entrance), everything else quiet support.
 
 ## Components
 
-- **SidebarNav** (`src/components/navbar.tsx`): name top-left, 4 links; active = `text-accent font-semibold` + 1.5px dot on desktop. Accent dot is the sidebar's one color moment.
-- **Footer** (`src/components/footer.tsx`): `border-t`, muted links, © year.
-- **Buttons, two roles only:** solid CTA (`bg-primary text-primary-foreground rounded-lg px-8 py-3`) and ghost back-link (`border-border bg-card px-4 py-2 rounded-md`). Solid → `hover:bg-primary/90`; ghost → `hover:bg-muted`.
-- **Cards** for grouping only (About info, coming-soon lists). Never as page scaffold filler.
-- Focus: `focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2` on every interactive element. Kebab-case variants only.
+- **ProjectCard (bento):** glass card, hairline border, image with rounded inner container, monospace status badge (top-right), title + status row. Hover: border brightens to accent/40, subtle lift, image scale 1.03, spotlight glow follows (radial gradient at pointer, low alpha).
+- **SidebarNav:** name top, links with active indicator (2px accent bar or dot); on mobile becomes floating glass dock.
+- **Footer:** hairline top border, muted links, © year.
+- **Buttons:** primary (`bg-foreground text-background rounded-lg`) and ghost (`border hairline`). Focus rings accent, 2px, offset 2.
+- **Badges:** monospace, `border` hairline, `rounded-full`, `px-2.5 py-0.5`, `text-[11px]`.
 
 ## Accessibility
 
-Contrast: body ≥4.5:1, large text ≥3:1 (muted-foreground #475569 on #FAFAFA passes). Visible focus rings on all controls; semantic landmarks (`aside`, `nav`, `main`, `footer`); alt text on every image.
+Contrast ≥4.5:1 body, ≥3:1 large text in both themes. Focus-visible on all controls; semantic landmarks; alt text; `prefers-reduced-motion` honored globally; touch targets ≥44px on mobile dock.
 
 ## Browser Surfaces
 
-Themed in `globals.css`: 4px scrollbar (border-color thumb), accent focus outlines, 1px underlines with 3px offset on text links, antialiased rendering.
-
-## Voice
-
-First person, plain, specific. "Designing @ Ramp", not "passionate innovator". Buttons name their action ("View My Work", "← All Work"). No exclamation-mark marketing copy on prose pages (coming-soon pages may stay warm).
+4px scrollbar themed to border color; accent selection background; themed caret; antialiased.

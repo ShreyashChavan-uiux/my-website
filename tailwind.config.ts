@@ -8,7 +8,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
-        serif: ["Crimson Pro", "Georgia", "Times New Roman", "serif"],
+        display: ["Plus Jakarta Sans", "Inter", "sans-serif"],
         mono: ["JetBrains Mono", "monospace"],
       },
       colors: {
@@ -20,7 +20,7 @@ export default {
         mutedForeground: "hsl(var(--muted-foreground))",
         border: "hsl(var(--border))",
         card: {
-          background: "hsl(var(--card-bg))",
+          background: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
       },

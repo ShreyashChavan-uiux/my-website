@@ -1,0 +1,9 @@
+{
+  "detector": {
+    "ignoreRules": {},
+    "ignoreValues": {
+      "overused-font": ["plus jakarta sans", "inter"]
+    },
+    "ignoreFiles": []
+  }
+}
