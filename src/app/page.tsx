@@ -1,89 +1,16 @@
 import Link from "next/link";
 import { SidebarNav } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import { Reveal, Stagger, TiltCard } from "@/components/motion";
-
-const projects = [
-  {
-    title: "OpenAI x Hardware",
-    status: "Concept 2025",
-    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1600&auto=format&fit=crop",
-    href: "/case-studies/scm",
-    side: "left"
-  },
-  {
-    title: "Notion",
-    status: "Shipped 2026",
-    image: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=1600&auto=format&fit=crop",
-    href: "#",
-    side: "right"
-  },
-  {
-    title: "Cognition AI",
-    status: "Contract 2026",
-    image: "https://images.unsplash.com/photo-1614728263952-84ea256f9679?q=80&w=1600&auto=format&fit=crop",
-    href: "#",
-    side: "left"
-  },
-  {
-    title: "Ramp",
-    status: "Shipping 2026",
-    image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1600&auto=format&fit=crop",
-    href: "#",
-    side: "right"
-  },
-  {
-    title: "Figma",
-    status: "Concept 2025",
-    image: "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?q=80&w=1600&auto=format&fit=crop",
-    href: "#",
-    side: "left"
-  },
-  {
-    title: "Amazon Alexa+",
-    status: "Contract 2025",
-    image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=1600&auto=format&fit=crop",
-    href: "#",
-    side: "right"
-  },
-  {
-    title: "Etch",
-    status: "Concept 2025",
-    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1600&auto=format&fit=crop",
-    href: "#",
-    side: "left"
-  },
-  {
-    title: "PokerGPT",
-    status: "Shipped 2023",
-    image: "https://images.unsplash.com/photo-1511193311914-0346f16efe90?q=80&w=1600&auto=format&fit=crop",
-    href: "#",
-    side: "right"
-  },
-  {
-    title: "1Password",
-    status: "Shipped 2025",
-    image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=1600&auto=format&fit=crop",
-    href: "#",
-    side: "left"
-  },
-  {
-    title: "Earth",
-    status: "Shipped 2023",
-    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1600&auto=format&fit=crop",
-    href: "#",
-    side: "right"
-  }
-];
+import { Stagger } from "@/components/motion";
 
 export default function HomePage() {
   return (
     <div className="flex flex-col md:flex-row min-h-screen bg-background">
       <SidebarNav />
 
-      <main className="flex-1 md:ml-48 pb-12 px-4 md:px-8 lg:px-12 max-w-4xl mx-auto">
+      <main className="flex-1 md:ml-48 pb-12 px-4 md:px-8 lg:px-12">
         {/* Hero Section - Storytelling Layout */}
-        <header className="pt-12 md:pt-16 pb-8 max-w-4xl">
+        <header className="pt-12 md:pt-16 pb-8 max-w-4xl mx-auto">
           <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] font-display text-foreground tracking-tight mb-8">
             Shreyash is a product designer.
           </h1>
@@ -119,30 +46,23 @@ export default function HomePage() {
         </header>
 
         {/* Project Grid - Clean Layout */}
-        <Stagger className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12 max-w-4xl">
-          {projects.map((project, idx) => (
-            <Reveal key={idx}>
-              <TiltCard>
-                <Link
-                  href={project.href}
-                  className="group block focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-lg overflow-hidden rounded-md hover:shadow-lg transition-shadow duration-150"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-muted mb-3">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="object-cover w-full h-full"
-                    />
-                  </div>
-                  <div className="flex items-baseline space-x-1 text-xs">
-                    <span className="font-semibold text-foreground/90">{project.title}</span>
-                    <span className="text-muted-foreground/60">/</span>
-                    <span className="text-muted-foreground/60">{project.status}</span>
-                  </div>
-                </Link>
-              </TiltCard>
-            </Reveal>
-          ))}
+        <Stagger className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12 max-w-4xl mx-auto">
+          <Link
+            href="/case-studies/scm"
+            className="group block focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-lg"
+          >
+            <div className="border border-border bg-card rounded-lg p-6 glass">
+              <h3 className="text-lg font-bold text-foreground font-display mb-2">
+                SCM: Product Design Case Study
+              </h3>
+              <p className="text-sm text-muted-foreground mb-3 leading-relaxed">
+                A comprehensive redesign of the SCM (Source Control Management) project workflow.
+              </p>
+              <div className="text-xs text-muted-foreground/60">
+                Product Design · 4 months
+              </div>
+            </div>
+          </Link>
         </Stagger>
       </main>
       <Footer />
