@@ -32,6 +32,10 @@
   --ring: #5B5BD6;
   --radius: 0.75rem;
 
+  /* Background gradients - subtle atmospheric depth */
+  --bg-gradient-light: radial-gradient(ellipse 80% 60% at 50% 0%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 60%), radial-gradient(ellipse 60% 50% at 100% 100%, color-mix(in srgb, var(--primary) 3%, transparent), transparent 50%);
+  --bg-gradient-dark: radial-gradient(ellipse 80% 60% at 50% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 60%), radial-gradient(ellipse 60% 50% at 0% 100%, color-mix(in srgb, var(--primary) 4%, transparent), transparent 50%);
+
   /* Liquid Glass shadows */
   --shadow-liquid-glass-light: 0 0 6px rgba(0,0,0,0.03), 0 2px 6px rgba(0,0,0,0.08), inset 3px 3px 0.5px -3px rgba(0,0,0,0.9), inset -3px -3px 0.5px -3px rgba(0,0,0,0.85), inset 1px 1px 1px -0.5px rgba(0,0,0,0.6), inset -1px -1px 1px -0.5px rgba(0,0,0,0.6), inset 0 0 6px 6px rgba(0,0,0,0.12), inset 0 0 2px 2px rgba(0,0,0,0.06), 0 0 12px rgba(255,255,255,0.15);
   --shadow-liquid-glass-dark: 0 0 8px rgba(0,0,0,0.03), 0 2px 6px rgba(0,0,0,0.08), inset 3px 3px 0.5px -3.5px rgba(255,255,255,0.09), inset -3px -3px 0.5px -3.5px rgba(255,255,255,0.85), inset 1px 1px 1px -0.5px rgba(255,255,255,0.6), inset -1px -1px 1px -0.5px rgba(255,255,255,0.6), inset 0 0 6px 6px rgba(255,255,255,0.12), inset 0 0 2px 2px rgba(255,255,255,0.06), 0 0 12px rgba(0,0,0,0.15);
@@ -56,29 +60,6 @@
   --input-dark: rgba(255, 255, 255, 0.08);
   --ring-dark: #7C8CF8;
   --scrollbar-thumb-dark: rgba(255, 255, 255, 0.15);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not(.dark) {
-    --background: var(--background-dark);
-    --foreground: var(--foreground-dark);
-    --primary: var(--primary-dark);
-    --primary-foreground: var(--primary-foreground-dark);
-    --accent: var(--accent-dark);
-    --accent-foreground: var(--accent-foreground-dark);
-    --muted: var(--muted-dark);
-    --muted-foreground: var(--muted-foreground-dark);
-    --border: var(--border-dark);
-    --card: var(--card-dark);
-    --card-foreground: var(--card-foreground-dark);
-    --popover: var(--popover-dark);
-    --popover-foreground: var(--popover-foreground-dark);
-    --secondary: var(--secondary-dark);
-    --secondary-foreground: var(--secondary-foreground-dark);
-    --destructive: var(--destructive-dark);
-    --input: var(--input-dark);
-    --ring: var(--ring-dark);
-  }
 }
 
 .dark {
@@ -151,7 +132,15 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   background-color: var(--background);
+  background-image: var(--bg-gradient-light);
+  background-attachment: fixed;
+  background-size: cover;
+  background-repeat: no-repeat;
   overflow-x: clip;
+}
+
+html.dark {
+  background-image: var(--bg-gradient-dark);
 }
 
 body {
@@ -161,6 +150,7 @@ body {
   line-height: 1.6;
   font-size: 16px;
   overflow-x: clip;
+  background-color: transparent;
 }
 
 /* Display face for headings */
