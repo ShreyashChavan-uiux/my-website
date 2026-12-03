@@ -1,9 +1,14 @@
 {
   "detector": {
-    "ignoreRules": {},
-    "ignoreValues": {
-      "overused-font": ["plus jakarta sans", "inter"]
-    },
+    "ignoreRules": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "inter",
+        "createdAt": "2026-12-03T11:51:37.398Z",
+        "reason": "Using Inter as system fallback for twkLausanne which is not available on Google Fonts; DESIGN.md specifies -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif as fallback"
+      }
+    ],
     "ignoreFiles": []
   }
 }

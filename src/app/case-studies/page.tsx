@@ -1,32 +1,6 @@
 import Link from "next/link";
 import { SidebarNav } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import { Badge } from "@/components/ui/badge";
-import { Reveal, Stagger } from "@/components/motion";
-import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "@/lib/utils";
-
-const actionButtonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
-  {
-    variants: {
-      variant: {
-        default:
-          "bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-accent",
-        outline:
-          "border border-border bg-card text-foreground glass hover:bg-muted hover:text-accent focus-visible:ring-accent",
-      },
-      size: {
-        default: "h-9 px-4 py-2",
-        sm: "h-8 px-3 text-sm",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
-  }
-);
 
 const caseStudies = [
   {
@@ -41,63 +15,67 @@ const caseStudies = [
 
 export default function CaseStudiesPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-background">
+    <div className="flex flex-col min-h-screen bg-bg">
       <SidebarNav />
-      <main className="flex-1 md:ml-48 pb-12 px-4 md:px-8 lg:px-12 max-w-4xl mx-auto">
-        <section className="py-16">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-foreground mb-8 font-display">
-            Case Studies
-          </h1>
+      <main className="flex-1 md:ml-48 pb-16">
+        <div className="container-page">
+          <section className="section pt-20 md:pt-24">
+            <h1 className="mb-12">
+              Case Studies
+            </h1>
 
-          <Stagger className="space-y-6">
-            {caseStudies.map((study) => (
-              <Reveal key={study.slug}>
+            <div className="grid grid-responsive gap-8">
+              {caseStudies.map((study) => (
                 <Link
+                  key={study.slug}
                   href={`/case-studies/${study.slug}`}
-                  className="group block focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-lg hover:shadow-lg transition-shadow duration-150"
+                  className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
                 >
-                  <div className="border border-border bg-card rounded-lg p-6 glass">
-                    <div className="flex items-center gap-2 mb-3">
-                      <Badge variant="outline" className="text-xs font-mono tracking-wide">
+                  <div className="card p-6 transition-colors duration-150 hover:border-accent">
+                    <div className="mb-4">
+                      <span className="text-xs font-medium text-text-muted">
                         {study.category}
-                      </Badge>
+                      </span>
                     </div>
-                    <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground font-display mb-3">
+                    <h2 className="text-[28px] font-display font-normal tracking-[-0.56px] leading-[1.2] text-ink mb-4">
                       {study.title}
                     </h2>
-                    <p className="text-muted-foreground mb-3 leading-relaxed">
+                    <p className="text-text-muted mb-4 leading-relaxed">
                       {study.excerpt}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {study.tags.map((tag) => (
-                        <Badge key={tag} variant="outline" className="text-xs">
+                        <span
+                          key={tag}
+                          className="text-xs font-medium text-text-muted border border-border px-3 py-1"
+                        >
                           {tag}
-                        </Badge>
+                        </span>
                       ))}
                     </div>
                   </div>
                 </Link>
-              </Reveal>
-            ))}
-          </Stagger>
-
-          <div className="mt-12 pt-8 border-t border-border">
-            <p className="text-center text-muted-foreground mb-6">
-              Interested in working together? Let&apos;s explore what we can build
-              together.
-            </p>
-            <div className="flex justify-center">
-              <Link
-                href="/about"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-card px-5 py-2 text-sm font-medium text-foreground glass hover:bg-muted hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-md transition-colors duration-150"
-              >
-                Get in Touch
-              </Link>
+              ))}
             </div>
-          </div>
-        </section>
+
+            <div className="mt-16 pt-12 border-t border-border">
+              <p className="text-center text-text-muted mb-6">
+                Interested in working together? Let’s explore what we can build
+                together.
+              </p>
+              <div className="flex justify-center">
+                <Link
+                  href="/about"
+                  className="btn-text"
+                >
+                  Get in Touch
+                </Link>
+              </div>
+            </div>
+          </section>
+        </div>
+        <Footer />
       </main>
-      <Footer />
     </div>
   );
 }

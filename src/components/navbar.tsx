@@ -3,10 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { Moon, Sun, Menu, X } from "lucide-react";
-import { useTheme } from "./theme-provider";
-import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const navItems = [
   { name: "Work", href: "/" },
@@ -14,19 +13,6 @@ const navItems = [
   { name: "Notes", href: "/notes" },
   { name: "About", href: "/about" },
 ];
-
-function ThemeToggle({ size }: { size: number }) {
-  const { theme, toggle } = useTheme();
-  return (
-    <button
-      onClick={toggle}
-      aria-label="Toggle theme"
-      className="text-muted-foreground hover:text-foreground transition-colors p-2 rounded-full hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-    >
-      {theme === "dark" ? <Sun size={size} /> : <Moon size={size} />}
-    </button>
-  );
-}
 
 export function SidebarNav() {
   const pathname = usePathname();
@@ -65,7 +51,7 @@ export function SidebarNav() {
         <div className="space-y-12">
           <Link
             href="/"
-            className="text-sm font-semibold tracking-tight text-foreground hover:text-accent transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            className="text-sm font-medium tracking-tight text-ink hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2"
           >
             Shreyash Chavan
           </Link>
@@ -78,28 +64,25 @@ export function SidebarNav() {
                   key={item.name}
                   href={item.href}
                   className={cn(
-                    "text-sm transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 group",
+                    "text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2",
                     isActive
-                      ? "text-foreground font-semibold"
-                      : "text-muted-foreground hover:text-foreground"
+                      ? "text-accent font-medium"
+                      : "text-ink/40 hover:text-accent"
                   )}
                 >
-                  <span className="relative inline-block">
-                    {item.name}
-                    <span
-                      className={cn(
-                        "absolute bottom-[-2px] left-0 w-full h-0.5 bg-accent transform scale-x-0 transition-transform duration-150 ease-out",
-                        isActive ? "scale-x-100" : "group-hover:scale-x-100"
-                      )}
-                    />
-                  </span>
+                  {item.name}
                 </Link>
               );
             })}
           </nav>
         </div>
 
-        <ThemeToggle size={18} />
+        <button
+          className="btn-text w-full justify-start"
+          aria-label="Toggle theme"
+        >
+          Theme
+        </button>
       </aside>
 
       {/* Mobile floating dock */}
@@ -110,9 +93,9 @@ export function SidebarNav() {
             onClick={() => setMobileOpen(true)}
             aria-label="Open menu"
             aria-expanded={mobileOpen}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 rounded-full w-12 h-12 bg-background border border-border shadow-lg glass hover:shadow-xl focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 flex items-center justify-center"
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 rounded-full w-12 h-12 bg-bg border border-border shadow-lg hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 flex items-center justify-center"
           >
-            <Menu className="w-5 h-5 text-foreground" />
+            <Menu className="w-5 h-5 text-text" />
           </button>
         )}
 
@@ -125,7 +108,7 @@ export function SidebarNav() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 0.5 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 bg-background/80 backdrop-blur-sm cursor-pointer z-40"
+                className="fixed inset-0 bg-bg/80 backdrop-blur-sm cursor-pointer z-40"
                 onClick={() => setMobileOpen(false)}
               />
 
@@ -136,7 +119,7 @@ export function SidebarNav() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
                 transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                className="fixed top-16 left-0 right-0 bottom-16 z-50 bg-background border border-border rounded-lg mx-4 py-8 shadow-xl glass"
+                className="fixed top-16 left-0 right-0 bottom-16 z-50 bg-bg border border-border rounded-none mx-4 py-8 shadow-xl"
               >
                 <div className="flex flex-col space-y-4 px-6">
                   {navItems.map((item) => {
@@ -147,10 +130,10 @@ export function SidebarNav() {
                         href={item.href}
                         onClick={() => setMobileOpen(false)}
                         className={cn(
-                          "text-lg transition-colors focus-visible:ring-2 focus-visible:ring-accent py-2",
+                          "text-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring py-2",
                           isActive
-                            ? "text-foreground font-semibold"
-                            : "text-muted-foreground hover:text-foreground"
+                            ? "text-accent font-medium"
+                            : "text-ink/40 hover:text-accent"
                         )}
                       >
                         {item.name}
@@ -158,7 +141,9 @@ export function SidebarNav() {
                     );
                   })}
                   <div className="pt-4 border-t border-border">
-                    <ThemeToggle size={20} />
+                    <button className="btn-text w-full justify-start" aria-label="Toggle theme">
+                      Theme
+                    </button>
                   </div>
                 </div>
               </motion.div>
@@ -167,9 +152,9 @@ export function SidebarNav() {
               <button
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close menu"
-                className="fixed top-6 right-6 z-50 rounded-full w-8 h-8 bg-background border border-border glass hover:shadow-md focus-visible:ring-2 focus-visible:ring-accent flex items-center justify-center"
+                className="fixed top-6 right-6 z-50 rounded-full w-8 h-8 bg-bg border border-border hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring flex items-center justify-center"
               >
-                <X className="w-4 h-4 text-foreground" />
+                <X className="w-4 h-4 text-text" />
               </button>
             </>
           )}

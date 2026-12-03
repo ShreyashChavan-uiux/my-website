@@ -4,19 +4,19 @@ const CURRENT_YEAR = 2026;
 
 export function Footer() {
   return (
-    <footer className="w-full border-t border-border bg-muted/20">
-      <div className="max-w-4xl mx-auto px-4 md:px-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 py-8 text-sm text-muted-foreground">
+    <footer className="w-full border-t border-border bg-transparent">
+      <div className="max-w-[923px] mx-auto px-4 md:px-8">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 py-6 text-sm text-ink">
           <div className="flex items-center gap-4">
             <Link
               href="/case-studies"
-              className="underline decoration-muted-foreground/30 hover:decoration-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors duration-150"
+              className="link"
             >
               Work
             </Link>
             <Link
               href="/about"
-              className="underline decoration-muted-foreground/30 hover:decoration-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-sm focus-visible:px-1 py-1 transition-colors duration-150"
+              className="link"
             >
               About
             </Link>
