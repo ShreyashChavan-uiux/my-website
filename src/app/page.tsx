@@ -16,8 +16,7 @@ export default function HomePage() {
     <div className="flex flex-col md:flex-row min-h-screen bg-background">
       <SidebarNav />
 
-      <main className="flex-1 md:ml-48 pb-12 px-4 md:px-8 lg:px-12">
-        <div className="max-w-4xl mx-auto">
+      <main className="flex-1 md:ml-48 pb-12 px-4 md:px-8 lg:px-12 max-w-4xl mx-auto">
           {/* Hero Section - Storytelling Layout */}
           <header className="pt-12 md:pt-16 pb-8">
             <div className="max-w-2xl">
@@ -57,27 +56,28 @@ export default function HomePage() {
           </header>
 
           {/* Project Grid - Clean Layout */}
-          <Stagger className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
-            {projects.map((project) => (
-              <Reveal key={project.slug}>
-                <Link
-                  href={`/case-studies/${project.slug}`}
-                  className="group block focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-lg"
-                >
-                  <div className="border border-border bg-card rounded-lg p-6 glass">
-                    <h3 className="text-xl md:text-2xl font-semibold tracking-tight text-foreground font-display mb-2">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground mb-3 leading-relaxed">
-                      {project.excerpt}
-                    </p>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
+          <Stagger className="mt-16">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
+              {projects.map((project) => (
+                <Reveal key={project.slug}>
+                  <Link
+                    href={`/case-studies/${project.slug}`}
+                    className="group block focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-lg"
+                  >
+                    <div className="border border-border bg-card rounded-lg p-6 glass">
+                      <h3 className="text-xl md:text-2xl font-semibold tracking-tight text-foreground font-display mb-2">
+                        {project.title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground mb-3 leading-relaxed">
+                        {project.excerpt}
+                      </p>
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
           </Stagger>
-        </div>
-      </main>
+        </main>
       <Footer />
     </div>
   );
