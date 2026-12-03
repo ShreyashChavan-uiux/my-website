@@ -50,7 +50,7 @@ export function SidebarNav() {
                   key={item.name}
                   href={item.href}
                   className={cn(
-                    "text-sm transition-colors",
+                    "text-sm transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
                     isActive ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
                   )}
                 >
@@ -79,7 +79,7 @@ export function SidebarNav() {
                 key={item.name}
                 href={item.href}
                 className={cn(
-                  "text-xs font-medium transition-colors",
+                  "text-xs font-medium focus-visible:ring-2 focus-visible:ring-accent",
                   isActive ? "text-foreground" : "text-muted-foreground"
                 )}
               >

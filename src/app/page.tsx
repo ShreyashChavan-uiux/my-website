@@ -85,24 +85,24 @@ export default function HomePage() {
         {/* Hero Section - Storytelling Layout */}
         <header className="pt-12 md:pt-16 pb-8 max-w-4xl">
           <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] font-display text-foreground tracking-tight mb-8">
-            Shreyash is a product designer who <span className="text-accent font-semibold">builds for fun.</span>
+            Shreyash is a product designer.
           </h1>
 
           {/* Currently / Previously Section */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 mb-8">
             <div className="space-y-3">
-              <h2 className="text-xs uppercase tracking-[0.2em] font-bold text-muted-foreground/60">Currently</h2>
-              <p className="text-[15px] leading-relaxed text-foreground/80 font-medium">
-                Designing @ <Link href="https://ramp.com" className="underline decoration-muted-foreground/30 hover:decoration-accent hover:text-accent transition-all duration-150">Ramp</Link>
+              <h2 className="text-xs font-bold text-muted-foreground">Designing</h2>
+              <p className="text-[15px] leading-relaxed text-foreground font-medium">
+                @ <Link href="https://ramp.com" className="underline decoration-muted-foreground/30 hover:decoration-accent hover:text-accent transition-colors duration-150">Ramp</Link>
                 <br />
-                in Mumbai, India
+                Mumbai, India
               </p>
             </div>
             <div className="space-y-3">
-              <h2 className="text-xs uppercase tracking-[0.2em] font-bold text-muted-foreground/60">Previously</h2>
-              <p className="text-[15px] leading-relaxed text-foreground/80 font-medium">
-                Design engineered @ <Link href="#" className="underline decoration-muted-foreground/30 hover:decoration-accent hover:text-accent transition-all duration-150">Notion</Link>, engineered @ Bloomberg,
-                designed @ 1Password, <Link href="/about" className="underline decoration-muted-foreground/30 hover:decoration-accent hover:text-accent transition-all duration-150">and more</Link>.
+              <h2 className="text-xs font-bold text-muted-foreground">Previously</h2>
+              <p className="text-[15px] leading-relaxed text-foreground font-medium">
+                Design @ <Link href="#" className="underline decoration-muted-foreground/30 hover:decoration-accent hover:text-accent transition-colors duration-150">Notion</Link>, engineered @ Bloomberg,
+                designed @ 1Password, <Link href="/about" className="underline decoration-muted-foreground/30 hover:decoration-accent hover:text-accent transition-colors duration-150">and more</Link>.
               </p>
             </div>
           </div>
@@ -111,9 +111,9 @@ export default function HomePage() {
           <div className="inline-block">
             <Link
               href="/case-studies"
-              className="inline-flex items-center justify-center px-8 py-3 text-sm font-medium text-primary-foreground bg-primary border border-transparent rounded-lg hover:bg-primary/90 active:bg-primary/80 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-md transition-all duration-150"
+              className="inline-flex items-center justify-center px-8 py-3 text-sm font-medium text-primary-foreground bg-primary border border-transparent rounded-lg hover:bg-primary/90 active:bg-primary/80 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-md transition-colors duration-150"
             >
-              View My Work <span className="ml-2">→</span>
+              View My Work
             </Link>
           </div>
         </header>
@@ -125,19 +125,19 @@ export default function HomePage() {
               <TiltCard>
                 <Link
                   href={project.href}
-                  className="group block focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-lg overflow-hidden rounded-md hover:shadow-lg transition-all duration-150"
+                  className="group block focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:rounded-lg overflow-hidden rounded-md hover:shadow-lg transition-shadow duration-150"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-muted mb-3">
                     <img
                       src={project.image}
                       alt={project.title}
-                      className="object-cover w-full h-full transition-transform duration-150 ease-in-out group-hover:scale-105"
+                      className="object-cover w-full h-full"
                     />
                   </div>
                   <div className="flex items-baseline space-x-1 text-xs">
                     <span className="font-semibold text-foreground/90">{project.title}</span>
-                    <span className="text-muted-foreground/50">/</span>
-                    <span className="text-muted-foreground/70">{project.status}</span>
+                    <span className="text-muted-foreground/60">/</span>
+                    <span className="text-muted-foreground/60">{project.status}</span>
                   </div>
                 </Link>
               </TiltCard>

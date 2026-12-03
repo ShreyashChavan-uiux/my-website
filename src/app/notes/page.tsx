@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { SidebarNav } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Reveal, Stagger } from "@/components/motion";
 
@@ -19,7 +18,7 @@ export default function NotesPage() {
 
           <Reveal>
             <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-              This section is coming soon. Here's where I'll share design insights, process notes, and learnings from projects!
+              This section is coming soon. Where I&apos;ll share design insights, process notes, and learnings.
             </p>
           </Reveal>
 
@@ -30,25 +29,16 @@ export default function NotesPage() {
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2 text-muted-foreground">
-                  <li className="flex items-center">
-                    <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/40 mr-3" />
-                    <span>Design process breakdowns</span>
-                  </li>
-                  <li className="flex items-center">
-                    <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/40 mr-3" />
-                    <span>User research insights</span>
-                  </li>
-                  <li className="flex items-center">
-                    <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/40 mr-3" />
-                    <span>Tool recommendations and workflows</span>
-                  </li>
+                  <li>Design process breakdowns</li>
+                  <li>User research insights</li>
+                  <li>Tool recommendations and workflows</li>
                 </ul>
               </CardContent>
             </Card>
           </Reveal>
 
           <Reveal>
-            <Link href="/" className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2 text-sm font-medium text-foreground glass hover:bg-muted hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 transition-all duration-150">
+            <Link href="/" className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2 text-sm font-medium text-foreground glass hover:bg-muted hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 transition-colors duration-150">
               ← Back to Home
             </Link>
           </Reveal>

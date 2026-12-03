@@ -17,9 +17,9 @@ export default function SCMCaseStudyPage() {
           <div className="mb-8">
             <Link
               href="/case-studies"
-              className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2 text-sm font-medium text-foreground glass hover:bg-muted hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 transition-all duration-150"
+              className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2 text-sm font-medium text-foreground glass hover:bg-muted hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 transition-colors duration-150"
             >
-              ← All Work
+              All Case Studies
             </Link>
 
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground mb-4 font-display">
@@ -137,16 +137,15 @@ export default function SCMCaseStudyPage() {
 
               <ol className="list-decimal list-inside text-muted-foreground space-y-1 mb-4">
                 <li>
-                  <strong>Create</strong> → Start a branch with clear naming
-                  conventions
+                  <strong>Create:</strong> Start a branch with clear naming
+                  conventions.
                 </li>
                 <li>
-                  <strong>Review</strong> → Streamlined PR process with inline
-                  context and automated checks
+                  <strong>Review:</strong> PR process with inline context and automated checks.
                 </li>
                 <li>
-                  <strong>Merge</strong> → Automated validation and clear
-                  post-merge status
+                  <strong>Merge:</strong> Automated validation and clear
+                  post-merge status.
                 </li>
               </ol>
 
@@ -155,15 +154,15 @@ export default function SCMCaseStudyPage() {
               </h3>
               <p className="text-muted-foreground leading-relaxed">
                 Early low-fidelity wireframes focused on consolidating multiple
-                screens into a single "Branch Timeline" view, allowing
+                screens into a single “Branch Timeline” view, allowing
                 developers to trace changes, reviews, and merge status at a
                 glance. Iterative testing informed our visual hierarchy and
                 interaction patterns.
               </p>
 
               <blockquote className="mt-4 pt-4 pl-4 border-l-4 border-border text-muted-foreground italic">
-                "The unified timeline view reduced context-switching and made
-                the entire workflow feel more connected."
+                “The unified timeline view reduced context-switching and made
+                the entire workflow feel more connected.”
               </blockquote>
             </Reveal>
           </section>
@@ -244,19 +243,19 @@ export default function SCMCaseStudyPage() {
                   <strong className="text-foreground">
                     User research is essential
                   </strong>{" "}
-                  – Insights revealed problems we hadn't considered in initial
+                  , Insights revealed problems we hadn&#8217;t considered in initial
                   assumptions.
                 </li>
                 <li>
                   <strong className="text-foreground">Visual hierarchy drives
                     efficiency</strong>{" "}
-                  – Clear information architecture reduced cognitive load.
+                  , Clear information architecture reduced cognitive load.
                 </li>
                 <li>
                   <strong className="text-foreground">
                     Collaborate early with engineering
                   </strong>{" "}
-                  – Technical feasibility discussions informed design decisions.
+                  , Technical feasibility discussions informed design decisions.
                 </li>
               </ul>
             </Reveal>

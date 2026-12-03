@@ -1,4 +1,7 @@
-/* Google Fonts - Plus Jakarta Sans (display) + Inter (body) per DESIGN.md */
+/* Hallmark · checked: 2026-12-03 · genre: editorial (inferred)
+ * floor: 0 FAIL · fixed: 0 · structural: 0 printed
+ * built: the project · redesign: polish · v2.0.0 */
+
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @import "tailwindcss";
@@ -18,9 +21,9 @@
   --muted: #F0F1F2;
   --muted-foreground: #52565B;
   --border: #E4E4E7;
-  --card: #FFFFFF;
+  --card: #FAFAFA;
   --card-foreground: #0B0C0D;
-  --popover: #FFFFFF;
+  --popover: #FAFAFA;
   --popover-foreground: #0B0C0D;
   --secondary: #F0F1F2;
   --secondary-foreground: #0B0C0D;
@@ -28,27 +31,71 @@
   --input: #E4E4E7;
   --ring: #5B5BD6;
   --radius: 0.75rem;
+
+  /* Dark theme tokens (referenced by @media and .dark) */
+  --background-dark: #08090A;
+  --foreground-dark: #F5F6F7;
+  --primary-dark: #F5F6F7;
+  --primary-foreground-dark: #08090A;
+  --accent-dark: #7C8CF8;
+  --accent-foreground-dark: #08090A;
+  --muted-dark: #141517;
+  --muted-foreground-dark: #9BA1A6;
+  --border-dark: rgba(255, 255, 255, 0.08);
+  --card-dark: #101113;
+  --card-foreground-dark: #F5F6F7;
+  --popover-dark: #101113;
+  --popover-foreground-dark: #F5F6F7;
+  --secondary-dark: #141517;
+  --secondary-foreground-dark: #F5F6F7;
+  --destructive-dark: #ef4444;
+  --input-dark: rgba(255, 255, 255, 0.08);
+  --ring-dark: #7C8CF8;
+  --scrollbar-thumb-dark: rgba(255, 255, 255, 0.15);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.dark) {
+    --background: var(--background-dark);
+    --foreground: var(--foreground-dark);
+    --primary: var(--primary-dark);
+    --primary-foreground: var(--primary-foreground-dark);
+    --accent: var(--accent-dark);
+    --accent-foreground: var(--accent-foreground-dark);
+    --muted: var(--muted-dark);
+    --muted-foreground: var(--muted-foreground-dark);
+    --border: var(--border-dark);
+    --card: var(--card-dark);
+    --card-foreground: var(--card-foreground-dark);
+    --popover: var(--popover-dark);
+    --popover-foreground: var(--popover-foreground-dark);
+    --secondary: var(--secondary-dark);
+    --secondary-foreground: var(--secondary-foreground-dark);
+    --destructive: var(--destructive-dark);
+    --input: var(--input-dark);
+    --ring: var(--ring-dark);
+  }
 }
 
 .dark {
-  --background: #08090A;
-  --foreground: #F5F6F7;
-  --primary: #F5F6F7;
-  --primary-foreground: #08090A;
-  --accent: #7C8CF8;
-  --accent-foreground: #08090A;
-  --muted: #141517;
-  --muted-foreground: #9BA1A6;
-  --border: rgba(255, 255, 255, 0.08);
-  --card: rgba(255, 255, 255, 0.03);
-  --card-foreground: #F5F6F7;
-  --popover: #101113;
-  --popover-foreground: #F5F6F7;
-  --secondary: #141517;
-  --secondary-foreground: #F5F6F7;
-  --destructive: #ef4444;
-  --input: rgba(255, 255, 255, 0.08);
-  --ring: #7C8CF8;
+  --background: var(--background-dark);
+  --foreground: var(--foreground-dark);
+  --primary: var(--primary-dark);
+  --primary-foreground: var(--primary-foreground-dark);
+  --accent: var(--accent-dark);
+  --accent-foreground: var(--accent-foreground-dark);
+  --muted: var(--muted-dark);
+  --muted-foreground: var(--muted-foreground-dark);
+  --border: var(--border-dark);
+  --card: var(--card-dark);
+  --card-foreground: var(--card-foreground-dark);
+  --popover: var(--popover-dark);
+  --popover-foreground: var(--popover-foreground-dark);
+  --secondary: var(--secondary-dark);
+  --secondary-foreground: var(--secondary-foreground-dark);
+  --destructive: var(--destructive-dark);
+  --input: var(--input-dark);
+  --ring: var(--ring-dark);
 }
 
 @layer base {
@@ -98,6 +145,7 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   background-color: var(--background);
+  overflow-x: clip;
 }
 
 body {
@@ -106,6 +154,7 @@ body {
   padding: 0;
   line-height: 1.6;
   font-size: 16px;
+  overflow-x: clip;
 }
 
 /* Display face for headings */
@@ -114,6 +163,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.15;
+  text-wrap: balance;
 }
 
 h1 { font-size: 3rem; line-height: 1.1; }
@@ -182,5 +232,5 @@ button, a {
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: var(--scrollbar-thumb-dark);
 }
