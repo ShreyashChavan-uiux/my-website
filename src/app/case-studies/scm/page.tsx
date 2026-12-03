@@ -6,12 +6,17 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import { Reveal, Stagger } from "@/components/motion";
+import { Button } from "@/components/ui/button";
+import { ProgressBar } from "@/components/progress-bar";
+import { BackToTop } from "@/components/back-to-top";
 
 export default function SCMCaseStudyPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
+      <ProgressBar />
       <SidebarNav />
       <main className="flex-1 md:ml-48 pb-12 px-4 md:px-8 lg:px-12 max-w-3xl mx-auto">
+        <BackToTop />
         <Stagger>
           {/* Header / Overview */}
           <div className="mb-8">
@@ -83,18 +88,22 @@ export default function SCMCaseStudyPage() {
             <Reveal>
               <ul className="list-disc list-inside text-muted-foreground space-y-1">
                 <li>
+                  {" "}
                   <strong className="text-foreground">Contextual Interviews</strong>{" "}
                   (Engineers across different roles)
                 </li>
                 <li>
+                  {" "}
                   <strong className="text-foreground">Survey</strong> (Team feedback) to
                   quantify pain points
                 </li>
                 <li>
+                  {" "}
                   <strong className="text-foreground">Usability Testing</strong>{" "}
                   of existing workflows
                 </li>
                 <li>
+                  {" "}
                   <strong className="text-foreground">Analytics Review</strong> of
                   workflow metrics
                 </li>
@@ -243,7 +252,7 @@ export default function SCMCaseStudyPage() {
                   <strong className="text-foreground">
                     User research is essential
                   </strong>{" "}
-                  , Insights revealed problems we hadn&#8217;t considered in initial
+                  , Insights revealed problems we hadn&apos;t considered in initial
                   assumptions.
                 </li>
                 <li>
@@ -277,6 +286,29 @@ export default function SCMCaseStudyPage() {
             </Reveal>
           </section>
         </Stagger>
+
+        {/* Progression Footer */}
+        <div className="mt-12 pt-8 border-t border-border">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <Link
+              href="/case-studies"
+              className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2 text-sm font-medium text-foreground glass hover:bg-muted hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 transition-colors duration-150"
+            >
+              All Case Studies
+            </Link>
+            <div className="text-center sm:text-right">
+              <p className="text-muted-foreground mb-2">
+                Finished this case study?
+              </p>
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2 text-sm font-medium text-foreground glass hover:bg-muted hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 transition-colors duration-150"
+              >
+                Get in Touch
+              </Link>
+            </div>
+          </div>
+        </div>
       </main>
       <Footer />
     </div>
