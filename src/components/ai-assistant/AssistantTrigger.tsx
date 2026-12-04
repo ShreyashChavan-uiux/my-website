@@ -11,8 +11,6 @@ const AsteriskIcon = () => (
 export function AssistantTrigger() {
   const { open, onOpenChange } = useAiAssistant();
 
-  if (open) return null;
-
   return (
     <button
       onClick={() => onOpenChange(true)}
@@ -29,18 +27,21 @@ export function AssistantTrigger() {
         background: "transparent",
         border: "none",
         padding: 0,
+        opacity: open ? 0 : 1,
+        pointerEvents: open ? "none" : "auto",
+        transition: "opacity 200ms ease-[cubic-bezier(0.22,1,0.36,1)]",
       }}
       aria-label="Open AI assistant"
     >
       <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-        <span style={{ width: "14px", height: "14px", color: "#E65F2E" }}>
+        <span style={{ width: "14px", height: "14px", color: "var(--accent)" }}>
           <AsteriskIcon />
         </span>
         <span style={{ fontSize: "14px", fontWeight: 400, color: "var(--text)" }}>
           ShreyLLM
         </span>
       </div>
-      <span style={{ width: "6px", height: "6px", backgroundColor: "#E65F2E" }} />
+      <span style={{ width: "6px", height: "6px", backgroundColor: "var(--accent)" }} />
     </button>
   );
 }

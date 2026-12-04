@@ -13,6 +13,8 @@ type Message = {
   timestamp: Date;
 };
 
+type AnimatingMessages = Record<string, boolean>;
+
 // Starter prompts for the assistant
 const starterPrompts = [
   "What makes your design approach unique?",
@@ -25,6 +27,7 @@ export function AiAssistant() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
+  const [animatingMessages, setAnimatingMessages] = useState<AnimatingMessages>({});
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -34,6 +37,7 @@ export function AiAssistant() {
       // Reset messages when opening fresh
       setMessages([]);
       setInputValue("");
+      setAnimatingMessages({});
       setTimeout(() => inputRef.current?.focus(), 100);
     }
   }, [open]);
@@ -57,6 +61,9 @@ export function AiAssistant() {
     setMessages(prev => [...prev, userMessage]);
     setInputValue("");
 
+    // Mark as animating
+    setAnimatingMessages(prev => ({ ...prev, [`user-${Date.now()}`]: true }));
+
     // Generate response
     setIsTyping(true);
     setTimeout(() => {
@@ -77,7 +84,18 @@ export function AiAssistant() {
       };
 
       setMessages(prev => [...prev, assistantMessage]);
+      setAnimatingMessages(prev => ({ ...prev, [`assistant-${Date.now()}`]: true }));
       setIsTyping(false);
+
+      // Clean up animation classes after transition completes
+      setTimeout(() => {
+        setAnimatingMessages(prev => {
+          const newAnim = { ...prev };
+          delete newAnim[`user-${Date.now() - 1}`];
+          delete newAnim[`assistant-${Date.now() - 1}`];
+          return newAnim;
+        });
+      }, 300);
     }, 300); // Simulate typing delay
   };
 
@@ -90,19 +108,19 @@ export function AiAssistant() {
     handleSend();
   };
 
-  if (!open) return null;
-
   return (
     <>
-      {/* Overlay backdrop */}
+      {/* Overlay backdrop - always mounted with smooth transition */}
       <div
-        className="fixed inset-0 bg-black/20 z-40"
+        className={`fixed inset-0 bg-black/20 z-40 pointer-events-none ${open ? 'opacity-100 pointer-events-auto' : 'opacity-0'} transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]`}
         onClick={() => onOpenChange(false)}
         aria-label="Close assistant"
       />
 
-      {/* Right-docked panel */}
-      <div className="fixed inset-y-0 right-0 w-full sm:w-80 lg:w-96 z-50 border-l border-border bg-bg flex flex-col justify-between">
+      {/* Right-docked panel - always mounted with smooth slide transition */}
+      <div
+        className={`fixed inset-y-0 right-0 z-50 border-l border-border bg-bg flex flex-col justify-between sm:w-80 lg:w-96 transform ${open ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]`}
+      >
         {/* Asterik positioned outside top-left */}
         <div className="hidden lg:block absolute -left-3 top-3 w-4 h-4 text-accent pointer-events-none">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -133,7 +151,7 @@ export function AiAssistant() {
 
         {/* Messages area - scrollable */}
         <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
-          {messages.length === 0 && (
+          {messages.length === 0 && open && (
             <>
               {/* Welcome state */}
               <div className="pb-4">
@@ -142,27 +160,35 @@ export function AiAssistant() {
 
               {/* Starter prompts */}
               <div className="space-y-2">
-                {starterPrompts.map((prompt, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => handlePromptSelect(prompt)}
-                    className="w-full text-left px-3 py-2 text-sm rounded border border-border bg-surface hover:bg-surface-raised transition-colors flex items-center gap-2"
-                  >
-                    <span className="text-accent">↳</span>
-                    {prompt}
-                  </button>
-                ))}
+                {starterPrompts.map((prompt, idx) => {
+                  const msgId = `prompt-${idx}`;
+                  return (
+                    <button
+                      key={idx}
+                      onClick={() => handlePromptSelect(prompt)}
+                      className={`w-full text-left px-3 py-2 text-sm border border-border bg-surface hover:bg-surface-raised flex items-center gap-2 opacity-0 translate-y-1 ${open && 'transition-opacity duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]'}`}
+                      style={{ transitionDelay: `${idx * 50}ms` }}
+                    >
+                      <span className="text-accent">↳</span>
+                      {prompt}
+                    </button>
+                  );
+                })}
               </div>
             </>
           )}
 
-          {messages.map((message) => (
-            <MessageBubble
-              key={message.id}
-              message={message.content}
-              isUser={message.isUser}
-            />
-          ))}
+          {messages.map((message) => {
+            const msgId = message.id;
+            return (
+              <MessageBubble
+                key={message.id}
+                message={message.content}
+                isUser={message.isUser}
+                className={animatingMessages[msgId] ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'}
+              />
+            );
+          })}
 
           {isTyping && (
             <div className="flex items-center space-x-1 text-xs text-text-muted">

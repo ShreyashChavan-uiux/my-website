@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { AiAssistantClientWrapper } from "@/components/ai-assistant/ClientWrapper";
+import Template from "./template";
 
 export const metadata: Metadata = {
   title: {
@@ -18,7 +19,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" suppressHydrationWarning>
       <body className="min-h-screen bg-bg text-text font-sans antialiased">
         <AiAssistantClientWrapper>
-          {children}
+          <Template>{children}</Template>
         </AiAssistantClientWrapper>
       </body>
     </html>

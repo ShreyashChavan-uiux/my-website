@@ -285,6 +285,42 @@ p, span, div, a, button, label, input, textarea {
   color: var(--ink);
 }
 
+/* Animation utilities for AI Assistant and page transitions */
+/* 250ms backdrop fade */
+.transition-backdrop {
+  transition-property: opacity, visibility;
+  transition-duration: 250ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 300ms panel slide */
+.transition-panel {
+  transition-property: transform;
+  transition-duration: 300ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 200ms message fade */
+.transition-message {
+  transition-property: opacity, transform, translateY;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 220ms page transition */
+.transition-page {
+  transition-property: opacity, transform, translateY;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 120ms press animation */
+.transition-press {
+  transition-property: transform;
+  transition-duration: 120ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

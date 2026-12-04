@@ -5,16 +5,18 @@ import { cn } from "@/lib/utils";
 type MessageBubbleProps = {
   message: string;
   isUser: boolean;
+  className?: string;
 };
 
-export function MessageBubble({ message, isUser }: MessageBubbleProps) {
+export function MessageBubble({ message, isUser, className }: MessageBubbleProps) {
   return (
     <div
       className={cn(
-        "max-w-[calc(100%-48px)] animate-fade-in",
+        "max-w-[calc(100%-48px)] transition-message opacity-0 translate-y-1",
         isUser
           ? "ml-auto bg-accent text-accent-fg"
-          : "bg-surface border border-border"
+          : "bg-surface border border-border",
+        className
       )}
     >
       <div className="whitespace-pre-line text-sm prose prose-sm">
