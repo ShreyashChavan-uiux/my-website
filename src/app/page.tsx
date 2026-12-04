@@ -45,6 +45,7 @@ export default function HomePage() {
                 <Link
                   href="/case-studies"
                   className="btn-primary"
+                  data-cursor="Explore"
                 >
                   View My Work
                 </Link>
@@ -60,6 +61,7 @@ export default function HomePage() {
                   key={project.slug}
                   href={`/case-studies/${project.slug}`}
                   className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                  data-cursor="View Case Study"
                 >
                   <div className="card p-6 transition-colors duration-150 hover:border-accent">
                     <h3 className="text-[28px] font-display font-normal tracking-[-0.56px] leading-[1.2] text-ink mb-3">
