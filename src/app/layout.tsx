@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="min-h-screen bg-bg text-text font-sans antialiased">
+      <body className="flex h-[100dvh] overflow-hidden bg-bg text-text font-sans antialiased">
         <CustomCursor />
         <AiAssistantClientWrapper>
           <Template>{children}</Template>

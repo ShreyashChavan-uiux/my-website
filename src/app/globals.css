@@ -368,19 +368,45 @@ p, span, div, a, button, label, input, textarea {
   padding-bottom: var(--spacing-section);
 }
 
-/* Grid layouts */
+/* Grid layouts - 12 column layout for rachelchen.tech style */
+.grid-12 {
+  --grid-columns: 12;
+  --grid-col-span: 1;
+  --grid-col-start: 1;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  grid-column-start: var(--grid-col-start);
+  grid-column-end: calc(var(--grid-col-start) + var(--grid-col-span));
+}
+
+@media (max-width: 1023px) {
+  .lg\\:grid-cols-8 { --grid-columns: 8; }
+  .lg\\:col-span-8 { --grid-col-span: 8; }
+  .lg\\:col-start-3 { --grid-col-start: 3; }
+}
+
+@media (min-width: 1024px) {
+  .lg\\:grid-cols-12 { --grid-columns: 12; }
+  .lg\\:col-span-8 { --grid-col-span: 8; }
+  .lg\\:col-start-3 { --grid-col-start: 3; }
+}
+
 .grid-1 { grid-template-columns: 1fr; }
-.grid-2 { grid-template-columns: repeat(2, 1fr); }
-.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 @media (max-width: 767px) {
   .grid-responsive { grid-template-columns: 1fr; }
 }
 
 @media (min-width: 768px) and (max-width: 1279px) {
-  .grid-responsive { grid-template-columns: repeat(2, 1fr); }
+  .grid-responsive { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (min-width: 1280px) {
-  .grid-responsive { grid-template-columns: repeat(3, 1fr); }
+  .grid-responsive { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Content start variable for sidebar positioning */
+:root {
+  --content-start: 0px;
 }

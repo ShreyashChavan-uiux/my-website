@@ -121,7 +121,7 @@ export function AiAssistant() {
       <div
         className={`fixed inset-y-0 right-0 z-50 border-l border-border bg-bg flex flex-col justify-between sm:w-80 lg:w-96 transform ${open ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]`}
       >
-        {/* Asterik positioned outside top-left */}
+        {/* Asterisk positioned outside top-left */}
         <div className="hidden lg:block absolute -left-3 top-3 w-4 h-4 text-accent pointer-events-none">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M8 0L8.7 5.8H15L9.3 8.7L8 13.4L6.7 8.7H0.3L4.3 5.8L8 0Z" fill="currentColor" />
@@ -155,7 +155,7 @@ export function AiAssistant() {
             <>
               {/* Welcome state */}
               <div className="pb-4">
-                <h2 className="text-lg font-normal text-text mb-4">What would you like to know?</h2>
+                <h2 className="text-lg font-normal text-text">What would you like to know?</h2>
               </div>
 
               {/* Starter prompts */}
