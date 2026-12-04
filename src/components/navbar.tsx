@@ -93,7 +93,22 @@ export function SidebarNav() {
             onClick={() => setMobileOpen(true)}
             aria-label="Open menu"
             aria-expanded={mobileOpen}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 rounded-full w-12 h-12 bg-bg border border-border shadow-lg hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 flex items-center justify-center"
+            style={{
+              position: "fixed",
+              bottom: "24px",
+              right: "24px",
+              zIndex: 9999,
+              borderRadius: "9999px",
+              width: "48px",
+              height: "48px",
+              backgroundColor: "var(--bg)",
+              border: "1px solid var(--border)",
+              boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              cursor: "pointer",
+            }}
           >
             <Menu className="w-5 h-5 text-text" />
           </button>
@@ -152,7 +167,21 @@ export function SidebarNav() {
               <button
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close menu"
-                className="fixed top-6 right-6 z-50 rounded-full w-8 h-8 bg-bg border border-border hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring flex items-center justify-center"
+                style={{
+                  position: "fixed",
+                  top: "24px",
+                  right: "24px",
+                  zIndex: 9999,
+                  borderRadius: "50%",
+                  width: "32px",
+                  height: "32px",
+                  backgroundColor: "var(--bg)",
+                  border: "1px solid var(--border)",
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
               >
                 <X className="w-4 h-4 text-text" />
               </button>
