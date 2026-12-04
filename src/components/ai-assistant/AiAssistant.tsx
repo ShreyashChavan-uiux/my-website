@@ -1,17 +1,10 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Dialog, DialogContent, DialogOverlay } from "@/components/ui/dialog";
-import { PromptChips } from "./PromptChips";
 import { MessageBubble } from "./MessageBubble";
 import { getAssistantResponse, isCareerQuery, getCareerResponse } from "@/lib/assistant";
-import { starterPrompts } from "@/lib/portfolio-data";
-import { Send, XIcon } from "lucide-react";
-
-type AiAssistantProps = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-};
+import { Send, XIcon, ChevronDown } from "lucide-react";
+import { useAiAssistant } from "./AiAssistantProvider";
 
 type Message = {
   id: string;
@@ -20,7 +13,15 @@ type Message = {
   timestamp: Date;
 };
 
-export function AiAssistant({ open, onOpenChange }: AiAssistantProps) {
+// Starter prompts for the assistant
+const starterPrompts = [
+  "What makes your design approach unique?",
+  "Can I email you?",
+  "Tell me about your SCM case study"
+];
+
+export function AiAssistant() {
+  const { open, onOpenChange } = useAiAssistant();
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
@@ -89,38 +90,68 @@ export function AiAssistant({ open, onOpenChange }: AiAssistantProps) {
     handleSend();
   };
 
+  if (!open) return null;
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogOverlay className="bg-black/20" />
-      <DialogContent
-        className={
-          "fixed z-50 mx-auto flex h-full w-[384px] max-w-[calc(100%-32px)] " +
-          "flex-col gap-3 rounded-none border bg-popover p-4 shadow-none " +
-          "sm:h-auto sm:max-w-sm sm:rounded-none"
-        }
-        showCloseButton={false}
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between">
-          <h3 className="text-base font-semibold text-ink">
-            Ask Shrey
-          </h3>
-          <button
-            onClick={() => onOpenChange(false)}
-            className="rounded-full w-8 h-8 flex items-center justify-center bg-surface border border-border text-ink hover:bg-surface-raised transition-colors"
-            aria-label="Close"
-          >
-            <XIcon className="w-4 h-4" />
-          </button>
+    <>
+      {/* Overlay backdrop */}
+      <div
+        className="fixed inset-0 bg-black/20 z-40"
+        onClick={() => onOpenChange(false)}
+        aria-label="Close assistant"
+      />
+
+      {/* Right-docked panel */}
+      <div className="fixed top-0 right-0 bottom-0 w-full sm:w-80 lg:w-96 z-50 border-l border-border bg-bg flex flex-col">
+        {/* Asterik positioned outside top-left */}
+        <div className="hidden lg:block absolute -left-3 top-3 w-4 h-4 text-accent pointer-events-none">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M8 0L8.7 5.8H15L9.3 8.7L8 13.4L6.7 8.7H0.3L4.3 5.8L8 0Z" fill="currentColor" />
+          </svg>
         </div>
 
-        {/* Messages */}
-        <div className="flex-1 overflow-y-auto space-y-3">
+        {/* Header */}
+        <div className="flex items-center justify-between px-4 py-3 border-b border-border">
+          <span className="text-sm font-medium text-text">ShreyLLM</span>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => {}}
+              className="w-8 h-8 flex items-center justify-center text-text hover:text-accent transition-colors"
+              aria-label="Reset conversation"
+            >
+              <ChevronDown className="w-4 h-4" aria-hidden="true" />
+            </button>
+            <button
+              onClick={() => onOpenChange(false)}
+              className="w-8 h-8 flex items-center justify-center text-text hover:text-accent transition-colors"
+              aria-label="Close"
+            >
+              <XIcon className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        {/* Messages area - scrollable */}
+        <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
           {messages.length === 0 && (
             <>
-              <PromptChips prompts={starterPrompts} onSelect={handlePromptSelect} />
-              <div className="text-xs text-text-muted text-center py-2">
-                Or ask me anything about my work
+              {/* Welcome state */}
+              <div className="pb-4">
+                <h2 className="text-lg font-normal text-text mb-4">What would you like to know?</h2>
+              </div>
+
+              {/* Starter prompts */}
+              <div className="space-y-2">
+                {starterPrompts.map((prompt, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => handlePromptSelect(prompt)}
+                    className="w-full text-left px-3 py-2 text-sm rounded border border-border bg-surface hover:bg-surface-raised transition-colors flex items-center gap-2"
+                  >
+                    <span className="text-accent">↳</span>
+                    {prompt}
+                  </button>
+                ))}
               </div>
             </>
           )}
@@ -144,25 +175,26 @@ export function AiAssistant({ open, onOpenChange }: AiAssistantProps) {
           <div ref={messagesEndRef} />
         </div>
 
-        {/* Input */}
-        <form onSubmit={handleSubmit} className="flex gap-2">
+        {/* Input bar */}
+        <form onSubmit={handleSubmit} className="flex gap-2 p-4 border-t border-border">
           <input
             ref={inputRef}
             type="text"
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
-            placeholder="Ask about my design work..."
+            placeholder="Ask about Shreyash..."
             className="flex-1 rounded border border-border bg-surface px-3 py-1 text-sm text-ink placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           />
           <button
             type="submit"
             disabled={!inputValue.trim()}
             className="px-3 py-1 text-sm font-medium text-accent-fg bg-accent border border-accent rounded-full hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+            aria-label="Send"
           >
-            <Send className="w-4 h-4" />
+            <Send className="w-4 h-4" aria-hidden="true" />
           </button>
         </form>
-      </DialogContent>
-    </Dialog>
+      </div>
+    </>
   );
 }
