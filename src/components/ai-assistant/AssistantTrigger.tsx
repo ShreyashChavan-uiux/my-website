@@ -19,7 +19,7 @@ export function AssistantTrigger() {
       style={{
         position: "fixed",
         top: "24px",
-        right: "48px",
+        right: "24px",
         zIndex: 9999,
         cursor: "pointer",
         display: "flex",
