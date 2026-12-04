@@ -7,7 +7,7 @@
 
 :root {
   /* Light theme (default) */
-  --bg: #FFFFFF;
+  --bg: #FFFAF8;
   --surface: #F7F7F7;
   --surface-raised: #EFF0F0;
   --text: #32404F;
@@ -147,7 +147,7 @@ p, span, div, a, button, label, input, textarea {
 .nav-link {
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1;
   font-weight: 400;
   color: var(--ink);
   text-decoration: none;
@@ -204,7 +204,7 @@ p, span, div, a, button, label, input, textarea {
   text-transform: capitalize;
   background-color: var(--accent);
   color: var(--accent-fg);
-  padding: var(--spacing-xxs) var(--spacing-xs);
+  padding: 4px 8px;
   border-radius: var(--radius-full);
   border: none;
   cursor: pointer;
@@ -298,9 +298,15 @@ p, span, div, a, button, label, input, textarea {
 /* Container utility */
 .container-page {
   width: 100%;
-  max-width: var(--container-max-lg);
+  max-width: var(--container-max-sm);
   margin: 0 auto;
   padding: 0 var(--spacing-md);
+}
+
+@media (min-width: 768px) {
+  .container-page {
+    max-width: var(--container-max-md);
+  }
 }
 
 @media (min-width: 1280px) {

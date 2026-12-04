@@ -28,18 +28,14 @@ export default function HomePage() {
                 <div className="space-y-3">
                   <h2 className="text-xs font-bold text-text-muted">Designing</h2>
                   <p className="leading-relaxed">
-                    @ <Link href="https://ramp.com" className="link">Ramp</Link>
-                    <br />
-                    Mumbai, India
+                    UI/UX &amp; Product Designer · Mumbai, India
                   </p>
                 </div>
                 <div className="space-y-3">
                   <h2 className="text-xs font-bold text-text-muted">Previously</h2>
                   <p className="leading-relaxed">
-                    Design @ <Link href="#" className="link">Notion</Link>, engineered @ Bloomberg,
-                    designed @ 1Password,{" "}
-                    <Link href="/about" className="link">and more</Link>
-                    .
+                    End-to-end product systems, user research, and interactive web
+                    applications.
                   </p>
                 </div>
               </div>
