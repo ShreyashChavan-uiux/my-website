@@ -102,7 +102,7 @@ export function AiAssistant() {
       />
 
       {/* Right-docked panel */}
-      <div className="fixed top-0 right-0 bottom-0 w-full sm:w-80 lg:w-96 z-50 border-l border-border bg-bg flex flex-col">
+      <div className="fixed inset-y-0 right-0 w-full sm:w-80 lg:w-96 z-50 border-l border-border bg-bg flex flex-col justify-between">
         {/* Asterik positioned outside top-left */}
         <div className="hidden lg:block absolute -left-3 top-3 w-4 h-4 text-accent pointer-events-none">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
