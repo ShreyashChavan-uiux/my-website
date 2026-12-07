@@ -1,12 +1,10 @@
 import Link from "next/link";
-import { SidebarNav } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 
 export default function AboutPage() {
   return (
     <div className="flex flex-col min-h-screen bg-bg">
-      <SidebarNav />
-      <main className="flex-1 md:ml-48 pb-16">
+<main className="flex-1 pb-16">
         <div className="container-page">
           <section className="section pt-20 md:pt-24">
             <h1 className="mb-12">

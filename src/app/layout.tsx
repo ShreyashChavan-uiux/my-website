@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { AiAssistantClientWrapper } from "@/components/ai-assistant/ClientWrapper";
-import { SidebarNav } from "@/components/navbar";
+import { TopNav } from "@/components/top-nav";
 import { ThemeProvider } from "@/components/theme-provider";
 import { CustomCursor } from "@/components/CustomCursor";
 import Template from "./template";
@@ -23,7 +23,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="min-h-screen bg-bg text-text font-sans antialiased">
         <ThemeProvider>
           <CustomCursor />
-          <SidebarNav />
+          <TopNav />
           <AiAssistantClientWrapper>
             <Template>{children}</Template>
           </AiAssistantClientWrapper>

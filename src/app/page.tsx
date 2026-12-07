@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { SidebarNav } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 
 const projects = [
@@ -15,9 +14,6 @@ const projects = [
 export default function HomePage() {
   return (
     <div className="min-h-screen">
-      {/* Left sidebar */}
-      <SidebarNav />
-
       {/* Right drawer placeholder for AI assistant */}
       <div className="hidden lg:block fixed top-4 right-4 z-40">
         <button
@@ -52,7 +48,7 @@ export default function HomePage() {
       </div>
 
       {/* Main content area */}
-      <main className="flex-1 min-w-0 overflow-y-auto lg:pl-56 pr-6 md:pr-12 pt-16 lg:pt-20 pb-16 max-w-6xl mx-auto">
+      <main className="flex-1 min-w-0 overflow-y-auto px-6 md:px-12 pt-16 lg:pt-20 pb-16 max-w-6xl mx-auto">
         <div className="page-margin min-h-full flex flex-col">
           {/* Hero Section */}
           <header className="flex flex-col pt-10 pb-14">

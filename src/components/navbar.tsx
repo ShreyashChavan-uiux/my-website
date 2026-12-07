@@ -22,10 +22,10 @@ export function SidebarNav() {
     >
       {/* Bespoke Brand Monogram + Name (Top-Left) */}
       <div className="flex items-center justify-center relative border border-border w-28 h-28">
-        <span className="text-xs tracking-tight text-text font-libre-baskerville" style={{ fontFamily: "Libre Baskerville" }}>
-          SC
-        </span>
-        <div className="absolute top-0 right-0 w-4 h-4 bg-[#E65F2E]" />
+        <svg className="w-7 h-7 text-text" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 24C6 18 4 12 8 8C12 4 16 6 24 12C28 18 30 24 24 28" stroke="currentColor" stroke-width="2" />
+          <circle cx="24" cy="16" r="2" fill="#E65F2E" />
+        </svg>
         <span className="ml-2 text-sm font-medium text-text">Shreyash Chavan</span>
       </div>
       <div className="mt-12">
