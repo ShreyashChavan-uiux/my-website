@@ -5,10 +5,10 @@ import { usePathname } from "next/navigation";
 
 const navItems = [
   { name: "Work", href: "/" },
-  { name: "AI Builds", href: "/fun" },
+  { name: "Case Studies", href: "/case-studies" },
+  { name: "Fun", href: "/fun" },
+  { name: "Notes", href: "/notes" },
   { name: "About", href: "/about" },
-  { name: "Contact", href: "/case-studies" },
-  { name: "Resume", href: "/about" },
 ];
 
 export function TopNav() {
