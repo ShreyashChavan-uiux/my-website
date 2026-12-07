@@ -97,35 +97,7 @@ export default function HomePage() {
                 >
                   <div className="flex flex-col gap-2">
                     <div className="relative w-full">
-                      {/* SCM Timeline Card - designed artifact */}
-                      <div className="relative bg-surface rounded-none border border-border shadow-sm p-4">
-                        <div className="flex items-center justify-between mb-3">
-                          <div className="flex items-center gap-2">
-                            <div className="w-2 h-2 rounded-none bg-accent" />
-                            <span className="text-[11px] font-medium text-ink">ACTIVE</span>
-                          </div>
-                          <span className="text-[11px] text-ink-40">2 days ago</span>
-                        </div>
-                        <div className="font-mono text-[13px] text-ink leading-5">
-                          <div className="flex items-start gap-2">
-                            <span className="text-ink-40">...</span>
-                            <div className="flex flex-col gap-1">
-                              <div className="flex items-center gap-2">
-                                <span className="text-accent">main</span>
-                                <span className="text-ink-40">merge request</span>
-                              </div>
-                              <div className="text-ink-60 text-[12px] truncate">
-                                fix: update timeline visualization for branch status display
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="mt-3 flex items-center gap-3 pt-3 border-t border-border">
-                          <span className="text-[11px] text-ink-40">Commits</span>
-                          <span className="text-[11px] text-ink-40">14</span>
-                          <span className="text-[11px] text-ink-40">review</span>
-                        </div>
-                      </div>
+                      <div className="aspect-[16:9] rounded-none bg-surface border border-border" />
                     </div>
                     <div className="flex flex-col gap-1">
                       <h3 className="text-[28px] font-display font-normal tracking-[-0.56px] leading-[1.2] text-ink mb-3">
