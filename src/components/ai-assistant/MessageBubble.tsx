@@ -5,10 +5,10 @@ import { cn } from "@/lib/utils";
 type MessageBubbleProps = {
   message: string;
   isUser: boolean;
+  isStreaming?: boolean;
   className?: string;
 };
 
-// Utility to escape HTML entities to prevent XSS
 function escapeHtml(str: string): string {
   return str.replace(/[&<>"']/g, (char) => {
     const escapeMap: Record<string, string> = {
@@ -22,54 +22,49 @@ function escapeHtml(str: string): string {
   });
 }
 
-// Utility to sanitize and validate URLs
 function isValidUrl(url: string): boolean {
   try {
     const parsed = new URL(url);
-    // Only allow http, https, and relative URLs
     return parsed.protocol === 'http:' || parsed.protocol === 'https:' || !parsed.protocol;
   } catch {
     return false;
   }
 }
 
-export function MessageBubble({ message, isUser, className }: MessageBubbleProps) {
-  // Sanitize message to prevent XSS
+export function MessageBubble({ message, isUser, isStreaming, className }: MessageBubbleProps) {
   const safeMessage = escapeHtml(message);
 
   return (
     <div
       className={cn(
-        "max-w-[calc(100%-48px)] break-word overflow-wrap-anywhere",
+        "max-w-[calc(100%-48px)] break-words overflow-wrap-anywhere",
         isUser
-          ? "ml-auto bg-accent text-accent-fg"
+          ? "ml-auto bg-surface-raised text-ink"
           : "bg-surface border border-border",
         className
       )}
     >
-      <div className="whitespace-pre-line text-sm prose prose-sm">
+      <div className="px-4 py-3 whitespace-pre-wrap text-[15px] font-[twkLausanne,Arial,sans-serif] leading-[1.5]">
         {renderMessageWithLinks(safeMessage)}
+        {isStreaming && <span className="inline-block w-1 h-4 bg-accent animate-pulse ml-1 align-bottom" aria-hidden="true" />}
       </div>
     </div>
   );
 }
 
 function renderMessageWithLinks(message: string): React.ReactNode {
-  // Match markdown-style links [text](url)
   const linkRegex = /\[([^\]]+)\]\(([^)]+)\)/g;
   const parts: React.ReactNode[] = [];
   let lastIndex = 0;
 
   let match;
   while ((match = linkRegex.exec(message)) !== null) {
-    // Add text before link
     if (match.index > lastIndex) {
       parts.push(
         <span key={`text-${match.index}`}>{message.slice(lastIndex, match.index)}</span>
       );
     }
 
-    // Validate URL to prevent javascript: URLs and other dangerous schemes
     const url = match[2];
     const displayText = escapeHtml(match[1]);
 
@@ -79,12 +74,6 @@ function renderMessageWithLinks(message: string): React.ReactNode {
           key={`link-${match.index}`}
           href={url}
           className="text-accent underline hover:text-accent/80"
-          onClick={(e: React.MouseEvent) => {
-            // Additional safety: prevent navigation for invalid URLs
-            if (!isValidUrl(url)) {
-              e.preventDefault();
-            }
-          }}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -92,7 +81,6 @@ function renderMessageWithLinks(message: string): React.ReactNode {
         </a>
       );
     } else {
-      // Render as plain text if URL is invalid
       parts.push(
         <span key={`link-${match.index}`}>[{displayText}](invalid-url)</span>
       );
@@ -101,7 +89,6 @@ function renderMessageWithLinks(message: string): React.ReactNode {
     lastIndex = match.index + match[0].length;
   }
 
-  // Add remaining text
   if (lastIndex < message.length) {
     parts.push(<span key="remaining">{message.slice(lastIndex)}</span>);
   }
