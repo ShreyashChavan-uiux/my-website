@@ -48,26 +48,26 @@ export default function HomePage() {
       </div>
 
       {/* Main content area */}
-      <main className="flex-1 min-w-0 overflow-y-auto px-6 md:px-12 pt-16 lg:pt-20 pb-16 max-w-6xl mx-auto">
+      <main className="flex-1 min-w-0 overflow-y-auto px-6 md:px-12 pt-20 pb-16 max-w-6xl mx-auto">
         <div className="page-margin min-h-full flex flex-col">
           {/* Hero Section */}
-          <header className="flex flex-col pt-10 pb-14">
+          <header className="flex flex-col pt-16 pb-24">
             <div className="max-w-2xl">
-              <h1 className="hero-headline max-lg:pt-8">
+              <h1 className="hero-headline">
                 Shreyash is a product designer.
               </h1>
 
               {/* Currently / Previously Section */}
-              <div className="grid md:grid-cols-8 gap-x-gutter gap-y-8 pt-10 pb-14">
+              <div className="grid md:grid-cols-8 gap-x-gutter gap-y-8 pt-10 pb-8">
                 <div className="col-span-2 flex flex-col gap-1">
-                  <p className="!text-[15px] !text-ink-45 !m-0">Designing</p>
-                  <p className="!text-[15px] !text-ink-80 !m-0 leading-1.1">
+                  <p className="text-[15px] text-ink-40 m-0">Designing</p>
+                  <p className="text-[15px] text-ink-60 m-0 leading-[1.1]">
                     Product Designer · Mumbai, India
                   </p>
                 </div>
                 <div className="col-span-4 max-w-96 flex flex-col gap-1">
-                  <p className="!text-[15px] !text-ink-45 !m-0">Previously</p>
-                  <p className="!text-[15px] !text-ink-80 !m-0 leading-1.1">
+                  <p className="text-[15px] text-ink-40 m-0">Previously</p>
+                  <p className="text-[15px] text-ink-60 m-0 leading-[1.1]">
                     End-to-end product systems, user research, and interactive web
                     applications.
                   </p>
@@ -97,7 +97,35 @@ export default function HomePage() {
                 >
                   <div className="flex flex-col gap-2">
                     <div className="relative w-full">
-                      <div className="thumbnail-inset-border relative w-full bg-surface-raised" aria-hidden="true" />
+                      {/* SCM Timeline Card - designed artifact */}
+                      <div className="relative bg-surface rounded-none border border-border shadow-sm p-4">
+                        <div className="flex items-center justify-between mb-3">
+                          <div className="flex items-center gap-2">
+                            <div className="w-2 h-2 rounded-none bg-accent" />
+                            <span className="text-[11px] font-medium text-ink">ACTIVE</span>
+                          </div>
+                          <span className="text-[11px] text-ink-40">2 days ago</span>
+                        </div>
+                        <div className="font-mono text-[13px] text-ink leading-5">
+                          <div className="flex items-start gap-2">
+                            <span className="text-ink-40">...</span>
+                            <div className="flex flex-col gap-1">
+                              <div className="flex items-center gap-2">
+                                <span className="text-accent">main</span>
+                                <span className="text-ink-40">merge request</span>
+                              </div>
+                              <div className="text-ink-60 text-[12px] truncate">
+                                fix: update timeline visualization for branch status display
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="mt-3 flex items-center gap-3 pt-3 border-t border-border">
+                          <span className="text-[11px] text-ink-40">Commits</span>
+                          <span className="text-[11px] text-ink-40">14</span>
+                          <span className="text-[11px] text-ink-40">review</span>
+                        </div>
+                      </div>
                     </div>
                     <div className="flex flex-col gap-1">
                       <h3 className="text-[28px] font-display font-normal tracking-[-0.56px] leading-[1.2] text-ink mb-3">

@@ -199,7 +199,7 @@ export default function SCMCaseStudyPage() {
                 </div>
               </div>
 
-              <h3 className="text-[18px] font-display font-normal tracking-[-0.36px] leading-[1.5] text-ink mt-12 mb-4">
+              <h3 className="text-[18px] font-display font-normal tracking-[-0.36px] leading-[1.5] text-ink mb-6">
                 Design System
               </h3>
               <p className="text-text-muted leading-relaxed">
@@ -222,18 +222,13 @@ export default function SCMCaseStudyPage() {
               </h3>
               <ul className="list-disc list-inside text-text-muted space-y-2">
                 <li>
-                  <strong className="text-ink">User research is essential</strong>{" "}
-                  , Insights revealed problems we hadn’t considered in initial
-                  assumptions.
+                  <strong className="text-ink">User research is essential</strong> — insights revealed problems we hadn’t considered in initial assumptions.
                 </li>
                 <li>
-                  <strong className="text-ink">Visual hierarchy drives
-                    efficiency</strong>{" "}
-                  , Clear information architecture reduced cognitive load.
+                  <strong className="text-ink">Visual hierarchy drives efficiency</strong> — clear information architecture reduced cognitive load.
                 </li>
                 <li>
-                  <strong className="text-ink">Collaborate early with engineering</strong>{" "}
-                  , Technical feasibility discussions informed design decisions.
+                  <strong className="text-ink">Collaborate early with engineering</strong> — technical feasibility discussions informed design decisions.
                 </li>
               </ul>
             </section>
@@ -246,9 +241,8 @@ export default function SCMCaseStudyPage() {
                 Next Steps
               </h2>
               <p className="text-text-muted leading-relaxed text-sm">
-                Future improvements could include AI-powered suggestions for
-                merge conflict resolution, enhanced documentation integration,
-                and expanded analytics for productivity insights.
+                Future improvements to focus on: merge conflict resolution and
+                enhanced documentation integration.
               </p>
             </section>
 
@@ -269,7 +263,7 @@ export default function SCMCaseStudyPage() {
                     href="/about"
                     className="btn-text"
                   >
-                    Get in Touch
+                    Discuss This Case Study
                   </Link>
                 </div>
               </div>
