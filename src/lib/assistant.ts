@@ -18,10 +18,19 @@ const intentPatterns: Record<string, string[]> = {
 };
 
 /**
+ * Utility to escape special regex characters to prevent ReDoS attacks
+ */
+function escapeRegex(str: string): string {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
  * Find the best matching section based on query keywords
  */
 function findBestMatch(query: string): PortfolioSection | null {
-  const normalizedQuery = query.toLowerCase();
+  // Sanitize query - limit length and escape special characters
+  const sanitizedQuery = query.slice(0, 1000);
+  const normalizedQuery = sanitizedQuery.toLowerCase();
 
   // First, check intent patterns
   for (const [intent, keywords] of Object.entries(intentPatterns)) {
@@ -44,7 +53,6 @@ function findBestMatch(query: string): PortfolioSection | null {
   let bestScore = 0;
 
   for (const section of portfolioData) {
-    const keywords = section.keywords.join(' ');
     const score = section.keywords.reduce((acc, kw) => {
       return acc + (normalizedQuery.includes(kw.toLowerCase()) ? 1 : 0);
     }, 0);

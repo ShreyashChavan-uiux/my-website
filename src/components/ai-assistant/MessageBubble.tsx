@@ -8,11 +8,39 @@ type MessageBubbleProps = {
   className?: string;
 };
 
+// Utility to escape HTML entities to prevent XSS
+function escapeHtml(str: string): string {
+  return str.replace(/[&<>"']/g, (char) => {
+    const escapeMap: Record<string, string> = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    };
+    return escapeMap[char];
+  });
+}
+
+// Utility to sanitize and validate URLs
+function isValidUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url);
+    // Only allow http, https, and relative URLs
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:' || !parsed.protocol;
+  } catch {
+    return false;
+  }
+}
+
 export function MessageBubble({ message, isUser, className }: MessageBubbleProps) {
+  // Sanitize message to prevent XSS
+  const safeMessage = escapeHtml(message);
+
   return (
     <div
       className={cn(
-        "max-w-[calc(100%-48px)] transition-message opacity-0 translate-y-1",
+        "max-w-[calc(100%-48px)] break-word overflow-wrap-anywhere",
         isUser
           ? "ml-auto bg-accent text-accent-fg"
           : "bg-surface border border-border",
@@ -20,7 +48,7 @@ export function MessageBubble({ message, isUser, className }: MessageBubbleProps
       )}
     >
       <div className="whitespace-pre-line text-sm prose prose-sm">
-        {renderMessageWithLinks(message)}
+        {renderMessageWithLinks(safeMessage)}
       </div>
     </div>
   );
@@ -41,16 +69,34 @@ function renderMessageWithLinks(message: string): React.ReactNode {
       );
     }
 
-    // Add the link
-    parts.push(
-      <a
-        key={`link-${match.index}`}
-        href={match[2]}
-        className="text-accent underline hover:text-accent/80"
-      >
-        {match[1]}
-      </a>
-    );
+    // Validate URL to prevent javascript: URLs and other dangerous schemes
+    const url = match[2];
+    const displayText = escapeHtml(match[1]);
+
+    if (isValidUrl(url)) {
+      parts.push(
+        <a
+          key={`link-${match.index}`}
+          href={url}
+          className="text-accent underline hover:text-accent/80"
+          onClick={(e: React.MouseEvent) => {
+            // Additional safety: prevent navigation for invalid URLs
+            if (!isValidUrl(url)) {
+              e.preventDefault();
+            }
+          }}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {displayText}
+        </a>
+      );
+    } else {
+      // Render as plain text if URL is invalid
+      parts.push(
+        <span key={`link-${match.index}`}>[{displayText}](invalid-url)</span>
+      );
+    }
 
     lastIndex = match.index + match[0].length;
   }

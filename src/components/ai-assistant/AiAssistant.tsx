@@ -22,11 +22,14 @@ const starterPrompts = [
   "Tell me about your SCM case study"
 ];
 
+const MAX_INPUT_LENGTH = 500;
+
 export function AiAssistant() {
   const { open, onOpenChange } = useAiAssistant();
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [animatingMessages, setAnimatingMessages] = useState<AnimatingMessages>({});
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -38,6 +41,7 @@ export function AiAssistant() {
       setMessages([]);
       setInputValue("");
       setAnimatingMessages({});
+      setIsSubmitting(false);
       setTimeout(() => inputRef.current?.focus(), 100);
     }
   }, [open]);
@@ -51,10 +55,20 @@ export function AiAssistant() {
     const content = promptOrQuery || inputValue.trim();
     if (!content) return;
 
+    // Prevent rapid repeated submissions
+    if (isSubmitting) return;
+
+    // Enforce maximum input length
+    const truncatedContent = content.length > MAX_INPUT_LENGTH
+      ? content.slice(0, MAX_INPUT_LENGTH)
+      : content;
+
+    setIsSubmitting(true);
+
     // Add user message
     const userMessage: Message = {
       id: `user-${Date.now()}`,
-      content,
+      content: truncatedContent,
       isUser: true,
       timestamp: new Date()
     };
@@ -70,10 +84,10 @@ export function AiAssistant() {
       let response: string;
 
       // Check for career-related queries
-      if (isCareerQuery(content)) {
+      if (isCareerQuery(truncatedContent)) {
         response = getCareerResponse();
       } else {
-        response = getAssistantResponse(content);
+        response = getAssistantResponse(truncatedContent);
       }
 
       const assistantMessage: Message = {
@@ -86,6 +100,7 @@ export function AiAssistant() {
       setMessages(prev => [...prev, assistantMessage]);
       setAnimatingMessages(prev => ({ ...prev, [`assistant-${Date.now()}`]: true }));
       setIsTyping(false);
+      setIsSubmitting(false);
 
       // Clean up animation classes after transition completes
       setTimeout(() => {
@@ -206,14 +221,18 @@ export function AiAssistant() {
           <input
             ref={inputRef}
             type="text"
+            inputMode="text"
+            maxLength={MAX_INPUT_LENGTH}
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             placeholder="Ask about Shreyash..."
-            className="flex-1 rounded border border-border bg-surface px-3 py-1 text-sm text-ink placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+            disabled={isSubmitting || isTyping}
+            aria-disabled={isSubmitting || isTyping}
+            className="flex-1 rounded border border-border bg-surface px-3 py-1 text-sm text-ink placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring disabled:cursor-not-allowed"
           />
           <button
             type="submit"
-            disabled={!inputValue.trim()}
+            disabled={!inputValue.trim() || isSubmitting || isTyping}
             className="px-3 py-1 text-sm font-medium text-accent-fg bg-accent border border-accent rounded-full hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
             aria-label="Send"
           >

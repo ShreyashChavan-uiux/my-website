@@ -410,3 +410,31 @@ p, span, div, a, button, label, input, textarea {
 :root {
   --content-start: 0px;
 }
+
+/* Long content handling for chat messages and code blocks */
+.break-words {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.overflow-wrap-anywhere {
+  overflow-wrap: anywhere;
+}
+
+/* Ensure code and pre blocks don't overflow */
+pre, code {
+  white-space: pre;
+  word-wrap: normal;
+}
+
+/* Chat message container word break */
+.message-bubble, .chat-message {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Prevent images from overflowing */
+img {
+  max-width: 100%;
+  height: auto;
+}
