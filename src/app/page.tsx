@@ -14,12 +14,12 @@ const projects = [
 
 export default function HomePage() {
   return (
-    <div className="grid-12 h-full min-h-screen">
+    <div className="min-h-screen">
       {/* Left sidebar */}
       <SidebarNav />
 
       {/* Right drawer placeholder for AI assistant */}
-      <div className="hidden lg:block col-span-2 col-start-11">
+      <div className="hidden lg:block fixed top-4 right-4 z-40">
         <button
           type="button"
           aria-label="Open AI chat"
@@ -52,7 +52,7 @@ export default function HomePage() {
       </div>
 
       {/* Main content area */}
-      <div className="flex-1 min-w-0 overflow-y-auto col-span-12 lg:col-span-8 lg:col-start-3">
+      <main className="flex-1 min-w-0 overflow-y-auto lg:pl-56 pr-6 md:pr-12 pt-16 lg:pt-20 pb-16 max-w-6xl mx-auto">
         <div className="page-margin min-h-full flex flex-col">
           {/* Hero Section */}
           <header className="flex flex-col pt-10 pb-14">
@@ -122,7 +122,7 @@ export default function HomePage() {
 
           <Footer />
         </div>
-      </div>
+      </main>
     </div>
   );
 }

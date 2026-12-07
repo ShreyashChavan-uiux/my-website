@@ -3,8 +3,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
 :root {
   /* Light theme (default) */
   --bg: #FFFAF8;
@@ -379,15 +377,9 @@ p, span, div, a, button, label, input, textarea {
 }
 
 @media (max-width: 1023px) {
-  .lg\\:grid-cols-8 { --grid-columns: 8; }
-  .lg\\:col-span-8 { --grid-col-span: 8; }
-  .lg\\:col-start-3 { --grid-col-start: 3; }
 }
 
 @media (min-width: 1024px) {
-  .lg\\:grid-cols-12 { --grid-columns: 12; }
-  .lg\\:col-span-8 { --grid-col-span: 8; }
-  .lg\\:col-start-3 { --grid-col-start: 3; }
 }
 
 .grid-1 { grid-template-columns: 1fr; }
