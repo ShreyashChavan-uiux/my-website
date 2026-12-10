@@ -146,6 +146,7 @@ Answer concisely (2-4 sentences max), warmly, and naturally. Politely decline of
       },
     });
   } catch (error) {
+    console.error('OpenAI API error:', error);
     return NextResponse.json(
       { error: "Failed to connect to OpenAI API" },
       { status: 502 }
