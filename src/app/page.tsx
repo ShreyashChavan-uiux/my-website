@@ -14,38 +14,6 @@ const projects = [
 export default function HomePage() {
   return (
     <div className="min-h-screen">
-      {/* Right drawer placeholder for AI assistant */}
-      <div className="hidden lg:block fixed top-4 right-4 z-40">
-        <button
-          type="button"
-          aria-label="Open AI chat"
-          aria-expanded="false"
-          className="group flex items-center h-8 overflow-hidden rounded-full transition-colors duration-200 text-ink-40 hover:text-accent"
-        >
-          <span className="flex items-center justify-center w-8 h-8 shrink-0">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="5.63604" y="6.16602" width="0.75" height="2.25" transform="rotate(-45 5.63604 6.16602)" fill="currentColor" fill-opacity="0.35" stroke="currentColor" strokeWidth="0.75"></rect>
-              <rect x="17.8337" y="5.6358" width="0.75" height="2.25" transform="rotate(45 17.8337 5.6358)" fill="currentColor" fill-opacity="0.35" stroke="currentColor" strokeWidth="0.75"></rect>
-              <rect x="18.364" y="17.832" width="0.75" height="2.25" transform="rotate(135 18.364 17.832)" fill="currentColor" fill-opacity="0.35" stroke="currentColor" strokeWidth="0.75"></rect>
-              <rect x="6.1665" y="18.3642" width="0.75" height="2.25" transform="rotate(-135 6.1665 18.3642)" fill="currentColor" fill-opacity="0.35" stroke="currentColor" strokeWidth="0.75"></rect>
-              <rect x="15.375" y="12.375" width="0.75" height="5.25" transform="matrix(0 -1 1 0 3 27.75)" fill="currentColor" fill-opacity="0.35" stroke="currentColor" strokeWidth="0.75"></rect>
-              <rect x="3.375" y="12.375" width="0.75" height="5.25" transform="rotate(-90 3.375 12.375)" fill="currentColor" fill-opacity="0.35" stroke="currentColor" strokeWidth="0.75"></rect>
-              <rect x="11.625" y="3.375" width="0.75" height="5.25" fill="currentColor" fill-opacity="0.35" stroke="currentColor" strokeWidth="0.75"></rect>
-              <rect x="11.625" y="15.375" width="0.75" height="5.25" fill="currentColor" fill-opacity="0.35" stroke="currentColor" strokeWidth="0.75"></rect>
-              <rect x="8.81798" y="12" width="4.5" height="4.5" transform="rotate(-45 8.81798 12)" stroke="currentColor" strokeWidth="1.5"></rect>
-            </svg>
-          </span>
-          <span className="grid min-w-0 transition-[grid-template-columns] duration-200 ease-out grid-cols-[0fr] group-hover:grid-cols-[1fr]">
-            <span className="overflow-hidden min-w-0">
-              <span className="block pr-2.5 text-[15px] leading-none whitespace-nowrap text-accent">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path d="M8 0L8.7 5.8H15L9.3 8.7L8 13.4L6.7 8.7H0.3L4.3 5.8L8 0Z" fill="currentColor" />
-                </svg>
-              </span>
-            </span>
-          </span>
-        </button>
-      </div>
 
       {/* Main content area */}
       <main className="flex-1 min-w-0 overflow-y-auto px-6 md:px-12 pt-20 pb-16 max-w-6xl mx-auto">
