@@ -93,10 +93,6 @@ export function AiAssistant() {
         signal,
       });
 
-      if (!response.ok) {
-        throw new Error(`API error: ${response.status}`);
-      }
-
       // Check if response is SSE stream (backend returns JSON error, not SSE)
       const contentType = response.headers.get("content-type");
       if (!contentType?.includes("text/event-stream") && !contentType?.includes("text/plain")) {
@@ -107,6 +103,10 @@ export function AiAssistant() {
         } catch {
           throw new Error(`API error: ${response.status}`);
         }
+      }
+
+      if (!response.ok) {
+        throw new Error(`API error: ${response.status}`);
       }
 
       const reader = response.body?.getReader();
@@ -149,7 +149,7 @@ export function AiAssistant() {
       if (error instanceof Error && error.name === "AbortError") return;
       setMessages(prev => prev.map(m =>
         m.id === assistantMessageId
-          ? { ...m, content: "Something went wrong. Please try again." }
+          ? { ...m, content: error instanceof Error ? error.message : "Something went wrong. Please try again." }
           : m
       ));
     } finally {
