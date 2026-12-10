@@ -97,13 +97,26 @@ export function AiAssistant() {
         throw new Error(`API error: ${response.status}`);
       }
 
+      // Check if response is SSE stream (backend returns JSON error, not SSE)
+      const contentType = response.headers.get("content-type");
+      if (!contentType?.includes("text/event-stream") && !contentType?.includes("text/plain")) {
+        // Non-streaming response (likely JSON error from backend)
+        try {
+          const errorData = await response.json();
+          throw new Error(errorData.error || `API error: ${response.status}`);
+        } catch {
+          throw new Error(`API error: ${response.status}`);
+        }
+      }
+
       const reader = response.body?.getReader();
       if (!reader) throw new Error("No response body");
 
       const decoder = new TextDecoder();
       let buffer = "";
+      let streamComplete = false;
 
-      while (true) {
+      while (!streamComplete) {
         const { done, value } = await reader.read();
         if (done) break;
 
@@ -113,8 +126,11 @@ export function AiAssistant() {
 
         for (const line of lines) {
           if (line.startsWith("data: ")) {
-            const data = line.slice(6);
-            if (data === "[DONE]") break;
+            const data = line.slice(6).trim();
+            if (data === "[DONE]") {
+              streamComplete = true;
+              break;
+            }
             try {
               const parsed = JSON.parse(data);
               const content = parsed.content;
@@ -124,7 +140,7 @@ export function AiAssistant() {
                 ));
               }
             } catch {
-              // Ignore parse errors
+              // Ignore parse errors (includes error events from OpenAI)
             }
           }
         }
