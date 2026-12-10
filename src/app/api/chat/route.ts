@@ -9,10 +9,10 @@ type Message = {
 };
 
 export async function POST(request: NextRequest) {
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) {
     return NextResponse.json(
-      { error: "OpenAI API key not configured" },
+      { error: "Groq API key not configured. Set GROQ_API_KEY in .env.local" },
       { status: 500 }
     );
   }
@@ -70,14 +70,14 @@ Answer concisely (2-4 sentences max), warmly, and naturally. Politely decline of
   ];
 
   try {
-    const response = await fetch("https://api.openai.com/v1/chat/completions", {
+    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: "gpt-4o-mini",
+        model: "openai/gpt-oss-20b",
         messages: apiMessages,
         stream: true,
         max_tokens: 500,
@@ -88,7 +88,7 @@ Answer concisely (2-4 sentences max), warmly, and naturally. Politely decline of
     if (!response.ok) {
       const errorText = await response.text();
       return NextResponse.json(
-        { error: `OpenAI API error: ${response.status} ${errorText}` },
+        { error: `Groq API error: ${response.status} ${errorText}` },
         { status: 502 }
       );
     }
@@ -146,9 +146,9 @@ Answer concisely (2-4 sentences max), warmly, and naturally. Politely decline of
       },
     });
   } catch (error) {
-    console.error('OpenAI API error:', error);
+    console.error('Groq API error:', error);
     return NextResponse.json(
-      { error: "Failed to connect to OpenAI API" },
+      { error: "Failed to connect to Groq API" },
       { status: 502 }
     );
   }
